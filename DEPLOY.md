@@ -35,7 +35,7 @@ Copy each **Internal Connection URL** (host = the service's app name, not `local
 **Environment:**
 
 ```env
-DATABASE_URL=<Postgres internal connection URL>
+DATABASE_URL=<Postgres internal connection URL>?sslmode=disable
 REDIS_URL=<Redis internal connection URL>
 JWT_SECRET=<64 hex chars>
 COOKIE_SECRET=<64 hex chars, different>
@@ -45,6 +45,8 @@ ADMIN_CORS=https://nback.theaquasphere.org
 AUTH_CORS=https://nback.theaquasphere.org,https://nigaar.theaquasphere.org
 MEDUSA_BACKEND_URL=https://nback.theaquasphere.org
 ```
+
+`?sslmode=disable` is required. Medusa enables SSL (`rejectUnauthorized: false`) for any database host that is not `localhost`/`127.0.0.1` unless the URL says `sslmode=disable`. Dokploy's internal Postgres has no SSL, so without it the handshake fails silently and migrations time out after 10 s.
 
 Generate each secret (PowerShell, run 3 times):
 
