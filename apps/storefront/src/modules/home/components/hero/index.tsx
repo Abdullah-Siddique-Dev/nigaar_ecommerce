@@ -1,31 +1,72 @@
-import { Github } from "@medusajs/icons";
-import { Button, Heading } from "@modules/common/components/ui";
-const Hero = () => {
-  return (
-    <div className="h-[75vh] w-full border-b border-ui-border-base relative bg-ui-bg-subtle">
-      <div className="absolute inset-0 z-10 flex flex-col justify-center items-center text-center small:p-32 gap-6">
-        <span>
-          <Heading
-            level="h1"
-            className="text-3xl leading-10 text-ui-fg-base font-normal"
-          >
-            Ecommerce Starter Template
-          </Heading>
-          <Heading
-            level="h2"
-            className="text-3xl leading-10 text-ui-fg-subtle font-normal"
-          >
-            Powered by Medusa and Next.js
-          </Heading>
-        </span>
-        <a href="https://github.com/medusajs/dtc-starter" target="_blank">
-          <Button variant="secondary">
-            View on GitHub <Github />
-          </Button>
-        </a>
-      </div>
-    </div>
-  );
-};
+import Image from "next/image"
 
-export default Hero;
+import { STORE_NAME } from "@lib/util/site"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+
+type HeroProps = {
+  imageUrl?: string | null
+  imageAlt?: string
+  productHandle?: string | null
+}
+
+const Hero = ({ imageUrl, imageAlt = "", productHandle }: HeroProps) => {
+  return (
+    <section className="relative w-full overflow-hidden bg-nigaar-cream border-b border-nigaar-stone/60">
+      <div className="content-container relative flex flex-col items-center pt-10 small:pt-14 pb-12 small:pb-16">
+        <h1 className="font-display uppercase text-nigaar-ink leading-[0.8] tracking-[-0.02em] text-[19vw] small:text-[16vw] large:text-[14rem] whitespace-nowrap select-none">
+          {STORE_NAME}
+        </h1>
+
+        <div className="relative -mt-[9vw] small:-mt-[8vw] large:-mt-28 flex flex-col items-center">
+          {imageUrl && (
+            <LocalizedClientLink
+              href={productHandle ? `/products/${productHandle}` : "/store"}
+              className="relative block w-[220px] h-[260px] small:w-[340px] small:h-[400px]"
+            >
+              <Image
+                src={imageUrl}
+                alt={imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 220px, 340px"
+                className="object-contain drop-shadow-[0_24px_24px_rgba(21,20,19,0.25)]"
+              />
+            </LocalizedClientLink>
+          )}
+          <div
+            aria-hidden
+            className="h-14 w-[200px] small:h-24 small:w-[320px] bg-gradient-to-b from-nigaar-stone to-nigaar-taupe/70 shadow-[inset_0_2px_0_rgba(255,255,255,0.35)]"
+          />
+        </div>
+
+        <div className="mt-10 grid w-full grid-cols-2 items-end gap-6 small:absolute small:inset-x-0 small:bottom-16 small:mt-0 small:px-8 medium:px-12">
+          <div className="flex flex-col items-start gap-y-4">
+            <p className="text-sm small:text-base uppercase tracking-[0.18em] leading-tight text-nigaar-ink">
+              Crafted
+              <br />
+              to endure
+            </p>
+            <LocalizedClientLink
+              href="/store"
+              className="bg-nigaar-ink text-white text-[11px] uppercase tracking-[0.2em] px-6 py-3 hover:bg-black transition-colors"
+            >
+              Shop now
+            </LocalizedClientLink>
+          </div>
+          <div className="flex flex-col items-end gap-y-4 text-right text-nigaar-ink">
+            <p className="text-sm small:text-base uppercase tracking-[0.18em] leading-tight">
+              Collection
+              <br />
+              No. 1
+            </p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-nigaar-taupe">
+              New season
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default Hero

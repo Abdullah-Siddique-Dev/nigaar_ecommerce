@@ -20,6 +20,13 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
+        nigaar: {
+          cream: "#F4F0E9",
+          sand: "#E8E1D5",
+          stone: "#CFC6B8",
+          taupe: "#7D7062",
+          ink: "#151413",
+        },
         grey: {
           0: "#FFFFFF",
           5: "#F9FAFB",
@@ -58,6 +65,7 @@ module.exports = {
         "3xl": "2rem",
       },
       fontFamily: {
+        display: ["var(--font-display)", "Bodoni 72", "Didot", "Georgia", "serif"],
         sans: [
           "Inter",
           "-apple-system",

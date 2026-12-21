@@ -1,56 +1,99 @@
 import { Suspense } from "react"
 
+import { listCategories } from "@lib/data/categories"
 import { listLocales } from "@lib/data/locales"
 import { getLocale } from "@lib/data/locale-actions"
 import { listRegions } from "@lib/data/regions"
+import { STORE_NAME } from "@lib/util/site"
+import { User } from "@medusajs/icons"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
 import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
 
+const MAX_NAV_CATEGORIES = 4
+
 export default async function Nav() {
-  const [regions, locales, currentLocale] = await Promise.all([
+  const [regions, locales, currentLocale, categories] = await Promise.all([
     listRegions().then((regions: StoreRegion[]) => regions),
     listLocales(),
     getLocale(),
+    listCategories({ fields: "id,name,handle,parent_category_id" }).catch(
+      () => []
+    ),
   ])
+
+  const topCategories = categories
+    .filter((category) => !category.parent_category_id)
+    .slice(0, MAX_NAV_CATEGORIES)
 
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
-      <header className="relative h-16 mx-auto border-b duration-200 bg-white border-ui-border-base">
-        <nav className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-full h-full text-small-regular">
-          <div className="flex-1 basis-0 h-full flex items-center">
+      <div className="bg-nigaar-taupe text-white">
+        <div className="content-container flex h-8 items-center justify-between text-[10px] uppercase tracking-[0.2em]">
+          <span className="hidden small:block">New season now live</span>
+          <span className="mx-auto small:mx-0">Designed to endure</span>
+          <div className="hidden small:flex items-center gap-x-3">
+            <LocalizedClientLink href="/account/orders" className="hover:opacity-70">
+              Track order
+            </LocalizedClientLink>
+            <span aria-hidden>|</span>
+            <LocalizedClientLink href="/contact" className="hover:opacity-70">
+              Help
+            </LocalizedClientLink>
+          </div>
+        </div>
+      </div>
+
+      <header className="relative h-16 mx-auto border-b duration-200 bg-nigaar-cream border-nigaar-stone/60">
+        <nav className="content-container text-[11px] uppercase tracking-[0.18em] text-nigaar-ink flex items-center justify-between w-full h-full">
+          <div className="flex-1 basis-0 h-full flex items-center gap-x-8">
             <div className="h-full">
-              <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
+              <SideMenu
+                regions={regions}
+                locales={locales}
+                currentLocale={currentLocale}
+              />
             </div>
+            <ul className="hidden small:flex items-center gap-x-6">
+              {topCategories.map((category) => (
+                <li key={category.id}>
+                  <LocalizedClientLink
+                    href={`/categories/${category.handle}`}
+                    className="hover:opacity-60"
+                  >
+                    {category.name}
+                  </LocalizedClientLink>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="flex items-center h-full">
             <LocalizedClientLink
               href="/"
-              className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
+              className="font-display text-2xl small:text-3xl tracking-[0.12em] uppercase text-nigaar-ink"
               data-testid="nav-store-link"
             >
-              Medusa Store
+              {STORE_NAME}
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
+          <div className="flex items-center gap-x-5 h-full flex-1 basis-0 justify-end">
             <Search />
-            <div className="hidden small:flex items-center gap-x-6 h-full">
-              <LocalizedClientLink
-                className="hover:text-ui-fg-base"
-                href="/account"
-                data-testid="nav-account-link"
-              >
-                Account
-              </LocalizedClientLink>
-            </div>
+            <LocalizedClientLink
+              className="hidden small:flex items-center hover:opacity-60"
+              href="/account"
+              aria-label="Account"
+              data-testid="nav-account-link"
+            >
+              <User />
+            </LocalizedClientLink>
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="hover:text-ui-fg-base flex gap-2"
+                  className="hover:opacity-60 flex gap-2"
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
