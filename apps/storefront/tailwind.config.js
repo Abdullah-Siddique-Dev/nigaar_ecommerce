@@ -65,7 +65,7 @@ module.exports = {
         "3xl": "2rem",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Bodoni 72", "Didot", "Georgia", "serif"],
+        display: ["var(--font-display)", "Didot", "Georgia", "serif"],
         sans: [
           "Inter",
           "-apple-system",

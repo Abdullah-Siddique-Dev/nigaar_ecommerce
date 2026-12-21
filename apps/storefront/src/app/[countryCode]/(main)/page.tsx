@@ -1,10 +1,12 @@
 import { Metadata } from "next"
 
 import BestOf from "@modules/home/components/best-of"
+import CategoryGrid from "@modules/home/components/category-grid"
 import CategoryStrip from "@modules/home/components/category-strip"
 import FeatureBanner from "@modules/home/components/feature-banner"
 import Hero from "@modules/home/components/hero"
 import TrustBadges from "@modules/home/components/trust-badges"
+import { HOME_IMAGERY } from "@modules/home/imagery"
 import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import { listProducts } from "@lib/data/products"
@@ -58,16 +60,22 @@ export default async function Home(props: {
     await Promise.all([
       listCollections({ fields: "id,handle,title" }),
       listCategories({
-        fields:
-          "id,name,handle,description,parent_category_id,products.id,products.thumbnail",
+        fields: "id,name,handle,description,rank,parent_category_id",
       }).catch(() => []),
-      listProducts({ countryCode, queryParams: { limit: 8 } }),
+      listProducts({
+        countryCode,
+        queryParams: {
+          limit: 40,
+          fields:
+            "*variants.calculated_price,+variants.inventory_quantity,*categories",
+        },
+      }),
     ])
 
   const products = productResponse.products
-  const withImage = products.filter((product) => product.thumbnail)
-  const heroProduct = withImage[0]
-  const bannerProduct = withImage[1] ?? withImage[0]
+  const topCategories = categories
+    .filter((category) => !category.parent_category_id)
+    .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
   const featuredCollection =
     collections.find((collection) => collection.handle === "new-season") ??
     collections[0] ??
@@ -109,18 +117,22 @@ export default async function Home(props: {
         dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
       />
       <Hero
-        imageUrl={heroProduct?.thumbnail}
-        imageAlt={heroProduct?.title}
-        productHandle={heroProduct?.handle}
+        imageUrl={HOME_IMAGERY.hero.url}
+        imageAlt={HOME_IMAGERY.hero.alt}
       />
-      <CategoryStrip categories={categories} />
+      <CategoryStrip categories={topCategories} products={products} />
       <FeatureBanner
-        collection={featuredCollection}
-        imageUrl={bannerProduct?.thumbnail}
-        imageAlt={bannerProduct?.title}
+        href={
+          featuredCollection
+            ? `/collections/${featuredCollection.handle}`
+            : "/store"
+        }
+        imageUrl={HOME_IMAGERY.banner.url}
+        imageAlt={HOME_IMAGERY.banner.alt}
       />
       <TrustBadges policies={getRegionPolicies(region)} />
-      <BestOf products={products} />
+      <BestOf products={products.slice(0, 8)} />
+      <CategoryGrid categories={topCategories} products={products} />
     </>
   )
 }

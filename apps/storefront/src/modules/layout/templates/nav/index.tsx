@@ -19,13 +19,14 @@ export default async function Nav() {
     listRegions().then((regions: StoreRegion[]) => regions),
     listLocales(),
     getLocale(),
-    listCategories({ fields: "id,name,handle,parent_category_id" }).catch(
+    listCategories({ fields: "id,name,handle,rank,parent_category_id" }).catch(
       () => []
     ),
   ])
 
   const topCategories = categories
     .filter((category) => !category.parent_category_id)
+    .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
     .slice(0, MAX_NAV_CATEGORIES)
 
   return (
@@ -73,14 +74,14 @@ export default async function Nav() {
           <div className="flex items-center h-full">
             <LocalizedClientLink
               href="/"
-              className="font-display text-2xl small:text-3xl tracking-[0.12em] uppercase text-nigaar-ink"
+              className="font-display text-xl small:text-3xl tracking-[0.08em] small:tracking-[0.12em] uppercase text-nigaar-ink"
               data-testid="nav-store-link"
             >
               {STORE_NAME}
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-5 h-full flex-1 basis-0 justify-end">
+          <div className="flex items-center gap-x-3 small:gap-x-5 h-full flex-1 basis-0 justify-end">
             <Search />
             <LocalizedClientLink
               className="hidden small:flex items-center hover:opacity-60"
@@ -97,7 +98,8 @@ export default async function Nav() {
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
-                  Cart (0)
+                  <span className="hidden small:inline">Cart (0)</span>
+                  <span className="small:hidden">0</span>
                 </LocalizedClientLink>
               }
             >

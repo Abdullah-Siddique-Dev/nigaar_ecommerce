@@ -116,7 +116,8 @@ const CartDropdown = ({
             data-testid="nav-cart-link"
           >
             <ShoppingBag />
-            {`Cart (${totalItems})`}
+            <span className="hidden small:inline">{`Cart (${totalItems})`}</span>
+            <span className="small:hidden">{totalItems}</span>
           </LocalizedClientLink>
         </PopoverButton>
         <Transition

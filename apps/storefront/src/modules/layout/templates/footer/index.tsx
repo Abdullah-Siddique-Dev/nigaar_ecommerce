@@ -14,13 +14,13 @@ export default async function Footer() {
   ]);
 
   return (
-    <footer className="border-t border-ui-border-base w-full">
+    <footer className="border-t border-nigaar-stone bg-nigaar-cream w-full">
       <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between py-40">
+        <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between py-24">
           <div>
             <LocalizedClientLink
               href="/"
-              className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
+              className="font-display text-3xl tracking-[0.12em] text-nigaar-ink uppercase"
             >
               Nigaar
             </LocalizedClientLink>
