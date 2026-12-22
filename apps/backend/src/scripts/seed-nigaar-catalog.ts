@@ -1,5 +1,6 @@
 /**
- * Placeholder Nigaar catalog: Pakistan region (USD), five clothing categories,
+ * Placeholder Nigaar catalog: Pakistan region (USD until switch-to-rupees has
+ * run), five clothing categories,
  * twenty products with Unsplash images, and a "New Season" collection.
  *
  *   npx medusa exec ./src/scripts/seed-nigaar-catalog.ts
@@ -30,6 +31,7 @@ import {
 } from "@medusajs/framework/utils"
 import type { ExecArgs } from "@medusajs/framework/types"
 
+import { BASE_CURRENCY, convertToBase, DEFAULT_RATES } from "../lib/currency"
 import { DEFAULT_REGION_STORE_POLICIES } from "../lib/region-store-policies"
 import { CATALOG, CATEGORIES } from "./nigaar-catalog-data"
 
@@ -347,7 +349,10 @@ export default async function seedNigaarCatalog({ container }: ExecArgs) {
             options: { Size: size },
             prices: currencies.map((currency_code) => ({
               currency_code,
-              amount: product.price,
+              amount:
+                currency_code === BASE_CURRENCY
+                  ? convertToBase(product.price, DEFAULT_RATES.usd)
+                  : product.price,
             })),
           })),
         })),
