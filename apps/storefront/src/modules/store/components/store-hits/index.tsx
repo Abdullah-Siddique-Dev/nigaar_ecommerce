@@ -85,9 +85,9 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                 >
                   <div data-testid="product-wrapper">
                     <Thumbnail thumbnail={hit.thumbnail} size="full" />
-                    <div className="flex txt-compact-medium mt-4 justify-between">
+                    <div className="flex mt-4 justify-between gap-x-3 text-[13px]">
                       <Text
-                        className="text-ui-fg-subtle"
+                        className="text-[13px] uppercase tracking-[0.12em] text-nigaar-ink"
                         data-testid="product-title"
                       >
                         {hit.title}

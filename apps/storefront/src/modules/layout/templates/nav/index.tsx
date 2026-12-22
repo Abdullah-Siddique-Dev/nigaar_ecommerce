@@ -36,7 +36,7 @@ export default async function Nav() {
           <span className="hidden small:block">New season now live</span>
           <span className="mx-auto small:mx-0">Designed to endure</span>
           <div className="hidden small:flex items-center gap-x-3">
-            <LocalizedClientLink href="/account/orders" className="hover:opacity-70">
+            <LocalizedClientLink href="/contact" className="hover:opacity-70">
               Track order
             </LocalizedClientLink>
             <span aria-hidden>|</span>
