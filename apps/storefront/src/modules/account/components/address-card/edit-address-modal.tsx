@@ -72,7 +72,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
       >
         <div className="flex flex-col">
           <Heading
-            className="text-left text-base-semi"
+            className="text-left text-[13px] uppercase tracking-[0.12em]"
             data-testid="address-name"
           >
             {address.first_name} {address.last_name}

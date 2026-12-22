@@ -16,7 +16,7 @@ const SearchPagination = () => {
   const renderPage = (page: number) => (
     <button
       key={page}
-      className={clx("txt-xlarge-plus text-ui-fg-muted", {
+      className={clx("text-sm text-nigaar-taupe", {
         "text-ui-fg-base hover:text-ui-fg-subtle": page === currentRefinement,
       })}
       disabled={page === currentRefinement}
@@ -29,7 +29,7 @@ const SearchPagination = () => {
   const renderEllipsis = (key: string) => (
     <span
       key={key}
-      className="txt-xlarge-plus text-ui-fg-muted items-center cursor-default"
+      className="text-sm text-nigaar-taupe items-center cursor-default"
     >
       ...
     </span>

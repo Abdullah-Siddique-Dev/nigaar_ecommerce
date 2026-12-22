@@ -25,10 +25,10 @@ const OnSaleToggle = ({ currencyCode }: { currencyCode: string }) => {
         type="checkbox"
         checked={value.isRefined}
         onChange={() => refine(value)}
-        className="shrink-0 accent-ui-fg-interactive"
+        className="shrink-0 accent-nigaar-ink"
         data-testid="on-sale-toggle"
       />
-      <span className="txt-compact-small-plus text-ui-fg-subtle">
+      <span className="label-caps">
         On sale only
       </span>
       {typeof value.count === "number" && (

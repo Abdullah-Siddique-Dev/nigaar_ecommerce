@@ -21,7 +21,7 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
 
   return (
     <div className="flex flex-col gap-y-3">
-      <span className="txt-compact-small-plus text-ui-fg-subtle">
+      <span className="label-caps">
         {title}
       </span>
       <ul className="flex flex-col gap-y-2 pr-6">
@@ -32,7 +32,7 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
                 type="checkbox"
                 checked={item.isRefined}
                 onChange={() => refine(item.value)}
-                className="mt-1 shrink-0 accent-ui-fg-interactive"
+                className="mt-1 shrink-0 accent-nigaar-ink"
                 data-testid={`refinement-${attribute}`}
               />
               <span

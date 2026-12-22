@@ -14,7 +14,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
 
   return (
     <div>
-      <Heading level="h2" className="flex flex-row text-3xl-regular my-6">
+      <Heading level="h2" className="section-title flex flex-row my-6">
         Payment
       </Heading>
       <div>

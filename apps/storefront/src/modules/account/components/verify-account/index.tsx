@@ -37,7 +37,7 @@ const VerifyAccount = () => {
       className="max-w-sm w-full flex flex-col items-center text-center gap-y-4"
       data-testid="verify-account-page"
     >
-      <h1 className="text-large-semi uppercase">Email verification</h1>
+      <h1 className="page-title">Email verification</h1>
 
       {state === "verifying" && (
         <p className="text-base-regular text-ui-fg-base">

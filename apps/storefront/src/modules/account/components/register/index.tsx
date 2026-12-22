@@ -20,16 +20,16 @@ const Register = ({ setCurrentView }: Props) => {
       className="max-w-sm flex flex-col items-center"
       data-testid="register-page"
     >
-      <h1 className="text-large-semi uppercase mb-6">
+      <h1 className="page-title mb-4 text-center">
         Become a Nigaar Member
       </h1>
       <p className="text-center text-base-regular text-ui-fg-base mb-4">
-        Create your Nigaar Member profile, and get access to an enhanced
-        shopping experience.
+        Create an account to save addresses, track orders and check out
+        faster.
       </p>
       {message?.state === "verification_required" && (
         <div
-          className="w-full mb-4 text-center text-base-regular text-ui-fg-base bg-ui-bg-subtle border border-ui-border-base rounded-rounded p-4"
+          className="w-full mb-4 text-center text-base-regular text-ui-fg-base bg-nigaar-sand border border-nigaar-stone p-4"
           data-testid="register-verification-message"
         >
           We sent a verification link to <strong>{message.email}</strong>.
