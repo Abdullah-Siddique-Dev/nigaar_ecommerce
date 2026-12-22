@@ -42,26 +42,45 @@ type PriceSetChanges = { price_set_id: string; changes: PriceChange[] }
 
 type PriceSetOwner = { id: string; price_set_id: string }
 
-async function getPriceSetOwners(
+/**
+ * Reads the link tables: `price_set` is an alias that variants have and
+ * shipping options don't, and asking for it there silently returns nothing.
+ * Every owner is returned when `ids` is left out.
+ */
+export async function getPriceSetOwners(
   container: MedusaContainer,
-  entity: "product_variant" | "shipping_option",
-  ids: string[] | undefined
+  type: "product_variant" | "shipping_option",
+  ids?: string[]
 ): Promise<PriceSetOwner[]> {
-  if (!ids?.length) {
+  if (ids && !ids.length) {
     return []
   }
 
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
+
+  if (type === "product_variant") {
+    const { data } = await query.graph({
+      entity: "product_variant_price_set",
+      fields: ["variant_id", "price_set_id"],
+      ...(ids && { filters: { variant_id: ids } }),
+    })
+
+    return data.map(({ variant_id, price_set_id }) => ({
+      id: variant_id,
+      price_set_id,
+    }))
+  }
+
   const { data } = await query.graph({
-    entity,
-    fields: ["id", "price_set.id"],
-    filters: { id: ids },
+    entity: "shipping_option_price_set",
+    fields: ["shipping_option_id", "price_set_id"],
+    ...(ids && { filters: { shipping_option_id: ids } }),
   })
 
-  return (data as { id: string; price_set?: { id?: string } | null }[]).flatMap(
-    (row) =>
-      row.price_set?.id ? [{ id: row.id, price_set_id: row.price_set.id }] : []
-  )
+  return data.map(({ shipping_option_id, price_set_id }) => ({
+    id: shipping_option_id,
+    price_set_id,
+  }))
 }
 
 /** The prices of the given sets, without the ones that belong to a price list. */
@@ -123,8 +142,12 @@ const convertPricesStep = createStep(
     const pricing = container.resolve(Modules.PRICING)
     const rates = await getExchangeRates(container)
     const [variants, shippingOptions] = await Promise.all([
-      getPriceSetOwners(container, "product_variant", input.variant_ids),
-      getPriceSetOwners(container, "shipping_option", input.shipping_option_ids),
+      getPriceSetOwners(container, "product_variant", input.variant_ids ?? []),
+      getPriceSetOwners(
+        container,
+        "shipping_option",
+        input.shipping_option_ids ?? []
+      ),
     ])
     const pricesBySet = await getStoredPrices(
       pricing,
@@ -217,7 +240,7 @@ const syncRegionShippingRatesStep = createStep(
     const owners = await getPriceSetOwners(
       container,
       "shipping_option",
-      input.shipping_option_ids
+      input.shipping_option_ids ?? []
     )
     const pricesBySet = await getStoredPrices(
       pricing,

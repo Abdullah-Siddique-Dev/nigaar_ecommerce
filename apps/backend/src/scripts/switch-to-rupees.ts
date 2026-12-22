@@ -21,7 +21,7 @@ import {
 import { convertAllPrices } from "../lib/convert-all-prices"
 import { BASE_CURRENCY, getMissingBaseAmount } from "../lib/currency"
 import { getExchangeRates } from "../lib/exchange-rates"
-import { getStoredPrices } from "../workflows/convert-prices"
+import { getPriceSetOwners, getStoredPrices } from "../workflows/convert-prices"
 
 const REGION_COUNTRY = "pk"
 
@@ -88,19 +88,19 @@ export default async function switchToRupees({ container }: ExecArgs) {
 
   // ---- Rupee prices -------------------------------------------------------
 
-  const { data: variants } = await query.graph({
-    entity: "product_variant",
-    fields: ["id", "price_set.id"],
-  })
-  const { data: shippingOptions } = await query.graph({
-    entity: "shipping_option",
-    fields: ["id", "price_set.id"],
-  })
-  const setIds = (
-    [...variants, ...shippingOptions] as {
-      price_set?: { id?: string } | null
-    }[]
-  ).flatMap((row) => (row.price_set?.id ? [row.price_set.id] : []))
+  const variants = await getPriceSetOwners(container, "product_variant")
+  const shippingOptions = await getPriceSetOwners(container, "shipping_option")
+
+  if (!variants.length || !shippingOptions.length) {
+    throw new MedusaError(
+      MedusaError.Types.NOT_FOUND,
+      `Prices missing: found ${variants.length} variants and ${shippingOptions.length} shipping options`
+    )
+  }
+
+  const setIds = [...variants, ...shippingOptions].map(
+    (owner) => owner.price_set_id
+  )
   const pricesBySet = await getStoredPrices(pricing, setIds)
   const quantities = { min_quantity: null, max_quantity: null }
 
