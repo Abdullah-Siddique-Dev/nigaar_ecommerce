@@ -3,6 +3,7 @@ import { Suspense } from "react"
 import { listCategories } from "@lib/data/categories"
 import { listLocales } from "@lib/data/locales"
 import { getLocale } from "@lib/data/locale-actions"
+import { listProducts } from "@lib/data/products"
 import { listRegions } from "@lib/data/regions"
 import { STORE_NAME } from "@lib/util/site"
 import { User } from "@medusajs/icons"
@@ -13,6 +14,15 @@ import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
 
 const MAX_NAV_CATEGORIES = 4
+
+/** The photo of the first product in the category, for the side menu. */
+const getCategoryImage = (categoryId: string, regionId?: string) =>
+  listProducts({
+    regionId,
+    queryParams: { category_id: [categoryId], limit: 1, fields: "id,thumbnail" },
+  })
+    .then(({ response }) => response.products[0]?.thumbnail ?? null)
+    .catch(() => null)
 
 export default async function Nav() {
   const [regions, locales, currentLocale, categories] = await Promise.all([
@@ -28,6 +38,15 @@ export default async function Nav() {
     .filter((category) => !category.parent_category_id)
     .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
     .slice(0, MAX_NAV_CATEGORIES)
+
+  const menuCategories = await Promise.all(
+    topCategories.map(async ({ id, name, handle }) => ({
+      id,
+      name,
+      handle,
+      image: await getCategoryImage(id, regions?.[0]?.id),
+    }))
+  )
 
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
@@ -54,7 +73,7 @@ export default async function Nav() {
               <SideMenu
                 storeName={STORE_NAME}
                 regions={regions}
-                categories={topCategories}
+                categories={menuCategories}
                 locales={locales}
                 currentLocale={currentLocale}
               />

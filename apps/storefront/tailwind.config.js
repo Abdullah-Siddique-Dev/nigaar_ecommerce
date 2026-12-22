@@ -26,6 +26,7 @@ module.exports = {
           stone: "#CFC6B8",
           taupe: "#7D7062",
           ink: "#151413",
+          espresso: "#241E19",
         },
         grey: {
           0: "#FFFFFF",
@@ -76,6 +77,7 @@ module.exports = {
       },
       fontFamily: {
         display: ["var(--font-display)", "Didot", "Georgia", "serif"],
+        menu: ["var(--font-menu)", "Futura", "Segoe UI", "sans-serif"],
         sans: [
           "Inter",
           "-apple-system",

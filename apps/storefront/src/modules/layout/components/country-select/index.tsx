@@ -41,7 +41,7 @@ export const CountryFlag = ({ country }: { country: string }) => (
 )
 
 export const CurrencyLabel = ({ currencyCode }: { currencyCode: string }) => (
-  <span className="text-[11px] tracking-[0.12em] text-nigaar-taupe whitespace-nowrap">
+  <span className="text-[11px] tracking-[0.12em] text-nigaar-stone whitespace-nowrap">
     {currencyCode.toUpperCase()} {getCurrencySymbol(currencyCode)}
   </span>
 )
@@ -93,14 +93,14 @@ const CountrySelect = ({ options, onSelected }: CountrySelectProps) => {
         const isSelected = country === selected
 
         return (
-          <li key={country} className="border-b border-nigaar-stone/60">
+          <li key={country} className="border-b border-nigaar-cream/15">
             <button
               type="button"
               onClick={() => handleSelect(country)}
               onPointerEnter={() => router.prefetch(pathFor(country))}
               disabled={isPending}
               aria-current={isSelected ? "true" : undefined}
-              className="flex h-12 w-full items-center gap-x-3 text-left text-[13px] tracking-[0.06em] text-nigaar-ink transition-colors hover:bg-nigaar-sand disabled:cursor-wait"
+              className="flex h-12 w-full items-center gap-x-3 text-left text-[15px] transition-colors hover:bg-nigaar-cream/10 disabled:cursor-wait"
               data-testid={`country-option-${country}`}
             >
               <CountryFlag country={country} />
