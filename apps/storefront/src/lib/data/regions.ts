@@ -2,11 +2,12 @@
 
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
-import { getCacheOptions } from "./cookies"
+import { CATALOG_REVALIDATE, getCacheOptions } from "./cookies"
 
 export const listRegions = async () => {
   const next = {
     ...(await getCacheOptions("regions")),
+    revalidate: CATALOG_REVALIDATE,
   }
 
   return await sdk.client
@@ -21,6 +22,7 @@ export const listRegions = async () => {
 export const retrieveRegion = async (id: string) => {
   const next = {
     ...(await getCacheOptions(["regions", id].join("-"))),
+    revalidate: CATALOG_REVALIDATE,
   }
 
   return await sdk.client
@@ -32,28 +34,10 @@ export const retrieveRegion = async (id: string) => {
     .then(({ region }) => region)
 }
 
-const regionMap = new Map<string, HttpTypes.StoreRegion>()
-
 export const getRegion = async (countryCode: string) => {
-  if (regionMap.has(countryCode)) {
-    return regionMap.get(countryCode)
-  }
-
   const regions = await listRegions()
 
-  if (!regions) {
-    return null
-  }
-
-  regions.forEach((region) => {
-    region.countries?.forEach((c) => {
-      regionMap.set(c?.iso_2 ?? "", region)
-    })
-  })
-
-  const region = countryCode
-    ? regionMap.get(countryCode)
-    : regionMap.get("us")
-
-  return region
+  return regions?.find((region) =>
+    region.countries?.some(({ iso_2 }) => iso_2 === (countryCode || "us"))
+  )
 }

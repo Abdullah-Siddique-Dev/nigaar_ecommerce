@@ -59,7 +59,10 @@ export async function getOrSetCart(countryCode: string) {
     throw new Error(`Region not found for country code: ${countryCode}`)
   }
 
-  let cart = await retrieveCart(undefined, "id,region_id")
+  let cart = await retrieveCart(
+    undefined,
+    "id,region_id,currency_code"
+  )
 
   const headers = {
     ...(await getAuthHeaders()),
@@ -80,7 +83,12 @@ export async function getOrSetCart(countryCode: string) {
     revalidateTag(cartCacheTag, { expire: 0 })
   }
 
-  if (cart && cart?.region_id !== region.id) {
+  // The currency too: a region can change its currency under an open cart.
+  if (
+    cart &&
+    (cart.region_id !== region.id ||
+      cart.currency_code !== region.currency_code)
+  ) {
     await sdk.store.cart.update(cart.id, { region_id: region.id }, {}, headers)
     const cartCacheTag = await getCacheTag("carts")
     revalidateTag(cartCacheTag, { expire: 0 })
@@ -426,31 +434,31 @@ export async function placeOrder(cartId?: string) {
 }
 
 /**
- * Updates the countrycode param and revalidates the regions cache
- * @param regionId
- * @param countryCode
+ * Moves the cart, if there is one, to a country's region and currency. Never
+ * throws: the country switch goes ahead regardless, and adding a product to
+ * the cart moves it again if this didn't.
+ * @returns Whether the cart changed.
  */
-export async function updateRegion(countryCode: string, currentPath: string) {
-  const cartId = await getCartId()
-  const region = await getRegion(countryCode)
-
-  if (!region) {
-    throw new Error(`Region not found for country code: ${countryCode}`)
+export async function updateCartRegion(countryCode: string): Promise<boolean> {
+  if (!(await getCartId())) {
+    return false
   }
 
-  if (cartId) {
+  try {
+    const region = await getRegion(countryCode)
+
+    if (!region) {
+      return false
+    }
+
     await updateCart({ region_id: region.id })
-    const cartCacheTag = await getCacheTag("carts")
-    revalidateTag(cartCacheTag, { expire: 0 })
+    revalidateTag(await getCacheTag("shippingOptions"), { expire: 0 })
+
+    return true
+  } catch (error) {
+    console.error(`Could not move the cart to "${countryCode}"`, error)
+    return false
   }
-
-  const regionCacheTag = await getCacheTag("regions")
-  revalidateTag(regionCacheTag, { expire: 0 })
-
-  const productsCacheTag = await getCacheTag("products")
-  revalidateTag(productsCacheTag, { expire: 0 })
-
-  redirect(`/${countryCode}${currentPath}`)
 }
 
 export async function listCartOptions() {

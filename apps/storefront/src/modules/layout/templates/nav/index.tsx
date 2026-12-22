@@ -52,7 +52,9 @@ export default async function Nav() {
           <div className="flex-1 basis-0 h-full flex items-center gap-x-6 medium:gap-x-8 small:pr-6">
             <div className="h-full">
               <SideMenu
+                storeName={STORE_NAME}
                 regions={regions}
+                categories={topCategories}
                 locales={locales}
                 currentLocale={currentLocale}
               />

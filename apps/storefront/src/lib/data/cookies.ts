@@ -33,6 +33,12 @@ export const getCacheTag = async (tag: string): Promise<string> => {
   }
 }
 
+/**
+ * Seconds catalog and region data stay cached. Without a limit, a price
+ * changed in the backend would never reach the category and search pages.
+ */
+export const CATALOG_REVALIDATE = 60
+
 export const getCacheOptions = async (
   tag: string
 ): Promise<{ tags: string[] } | Record<string, never>> => {

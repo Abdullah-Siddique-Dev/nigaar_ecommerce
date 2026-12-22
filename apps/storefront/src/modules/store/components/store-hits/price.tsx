@@ -34,10 +34,13 @@ const HitPrice = ({ hit, currencyCode }: HitPriceProps) => {
   const isRange = max > min_price
 
   return (
-    <div className="flex items-center gap-x-2" data-testid="product-price">
+    <div
+      className="flex flex-wrap items-center content-start gap-x-2 xsmall:justify-end"
+      data-testid="product-price"
+    >
       {!isRange && on_sale && original_price !== null && (
         <Text
-          className="line-through text-ui-fg-muted"
+          className="line-through whitespace-nowrap text-[13px] text-ui-fg-muted"
           data-testid="original-price"
         >
           {format(original_price)}

@@ -5,19 +5,10 @@ import { useEffect, useState } from "react"
 import { useRange } from "react-instantsearch"
 
 import { indexedCurrency, priceAttribute } from "@lib/search-client"
+import { convertToLocale } from "@lib/util/money"
 
-function formatAmount(amount: number, currency: string) {
-    try {
-      return new Intl.NumberFormat(undefined, {
-        style: "currency",
-        currency: currency.toUpperCase(),
-        maximumFractionDigits: 0,
-      }).format(amount)
-    } catch {
-      // An unrecognised currency code shouldn't take the sidebar down.
-      return `${Math.round(amount)} ${currency.toUpperCase()}`
-    }
-}
+/** Coarser steps once prices run into the thousands, as they do in rupees. */
+const getStep = (max: number) => (max >= 5000 ? 100 : 1)
 
 /**
  * Price filter over the region currency's `min_price_*` field, which is
@@ -28,11 +19,16 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
   const { start, range, canRefine, refine } = useRange({
     attribute: priceAttribute("min_price", currencyCode),
   })
-  const currency = indexedCurrency(currencyCode)
-  const format = (amount: number) => formatAmount(amount, currency)
+  const format = (amount: number) =>
+    convertToLocale({
+      amount,
+      currency_code: indexedCurrency(currencyCode),
+      maximumFractionDigits: 0,
+    })
 
-  const min = Math.floor(range.min ?? 0)
-  const max = Math.ceil(range.max ?? 0)
+  const step = getStep(range.max ?? 0)
+  const min = Math.floor((range.min ?? 0) / step) * step
+  const max = Math.ceil((range.max ?? 0) / step) * step
 
   // `start` holds ±Infinity for an unset bound, so fall back to the extremes.
   const from = Number.isFinite(start[0]) ? (start[0] as number) : min
@@ -61,7 +57,7 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
           value={value}
           min={min}
           max={max}
-          step={1}
+          step={step}
           minStepsBetweenThumbs={0}
           onValueChange={setValue}
           // Only refine when the thumb is released, so dragging doesn't fire a
@@ -83,10 +79,10 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
         </Slider.Root>
 
         <div className="flex items-center justify-between">
-          <span className="text-small-regular text-ui-fg-subtle">
+          <span className="text-small-regular text-ui-fg-subtle whitespace-nowrap">
             {format(value[0])}
           </span>
-          <span className="text-small-regular text-ui-fg-subtle">
+          <span className="text-small-regular text-ui-fg-subtle whitespace-nowrap">
             {format(value[1])}
           </span>
         </div>

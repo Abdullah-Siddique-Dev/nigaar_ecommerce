@@ -10,7 +10,7 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
     <>
       {price.price_type === "sale" && (
         <Text
-          className="line-through text-ui-fg-muted"
+          className="line-through whitespace-nowrap text-[13px] text-ui-fg-muted"
           data-testid="original-price"
         >
           {price.original_price}

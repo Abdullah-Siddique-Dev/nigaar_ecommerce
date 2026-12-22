@@ -8,6 +8,11 @@ type ConvertToLocaleParams = {
   locale?: string
 }
 
+/**
+ * The one place money is formatted. Uses the local symbol (Rs, €) and drops
+ * the decimals of a whole amount. The locale is fixed so the server and every
+ * browser print the same text.
+ */
 export const convertToLocale = ({
   amount,
   currency_code,
@@ -19,8 +24,19 @@ export const convertToLocale = ({
     ? new Intl.NumberFormat(locale, {
         style: "currency",
         currency: currency_code,
+        currencyDisplay: "narrowSymbol",
+        trailingZeroDisplay: "stripIfInteger",
         minimumFractionDigits,
         maximumFractionDigits,
-      }).format(amount)
+      } as Intl.NumberFormatOptions).format(amount)
     : amount.toString()
 }
+
+export const getCurrencySymbol = (currency_code: string, locale = "en-US") =>
+  new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: currency_code,
+    currencyDisplay: "narrowSymbol",
+  })
+    .formatToParts(0)
+    .find((part) => part.type === "currency")?.value ?? ""

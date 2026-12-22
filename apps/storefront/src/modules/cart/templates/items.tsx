@@ -21,11 +21,13 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
           <Table.Row className="label-caps">
             <Table.HeaderCell className="!pl-0">Item</Table.HeaderCell>
             <Table.HeaderCell></Table.HeaderCell>
-            <Table.HeaderCell>Quantity</Table.HeaderCell>
+            <Table.HeaderCell className="!pr-0 small:!pr-6 text-right small:text-left">
+              Quantity
+            </Table.HeaderCell>
             <Table.HeaderCell className="hidden small:table-cell">
               Price
             </Table.HeaderCell>
-            <Table.HeaderCell className="!pr-0 text-right">
+            <Table.HeaderCell className="!pr-0 text-right hidden small:table-cell">
               Total
             </Table.HeaderCell>
           </Table.Row>

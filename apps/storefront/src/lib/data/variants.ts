@@ -3,7 +3,7 @@
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 
-import { getAuthHeaders, getCacheOptions } from "./cookies"
+import { getAuthHeaders, CATALOG_REVALIDATE, getCacheOptions } from "./cookies"
 
 export const retrieveVariant = async (
   variant_id: string
@@ -18,6 +18,7 @@ export const retrieveVariant = async (
 
   const next = {
     ...(await getCacheOptions("variants")),
+    revalidate: CATALOG_REVALIDATE,
   }
 
   return await sdk.client
