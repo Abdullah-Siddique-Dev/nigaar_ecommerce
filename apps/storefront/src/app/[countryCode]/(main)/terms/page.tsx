@@ -1,7 +1,11 @@
 import { Metadata } from "next"
 
 import { STORE_NAME } from "@lib/util/site"
-import { PlaceholderNotice, PolicyPage } from "@modules/policies/templates"
+import {
+  PlaceholderNotice,
+  PolicyPage,
+  PolicySection,
+} from "@modules/policies/templates"
 
 export const dynamic = "force-static"
 export const revalidate = 60
@@ -15,15 +19,34 @@ export default function TermsPage() {
   return (
     <PolicyPage title="Terms of service">
       <PlaceholderNotice />
-      <p>
-        By placing an order with {STORE_NAME} you agree to these terms. Prices,
-        product availability and shipping options are shown on the product
-        pages and at checkout, and may change without notice.
-      </p>
-      <p>
-        Orders are confirmed by email once payment is received. Returns and
-        refunds are handled according to our return policy.
-      </p>
+      <PolicySection title="Orders">
+        <p>
+          By placing an order with {STORE_NAME} you agree to these terms. An
+          order is confirmed when you receive our confirmation email. We may
+          cancel an order if an item is out of stock, a price was shown in
+          error, or delivery details cannot be verified; any payment made is
+          refunded in full.
+        </p>
+      </PolicySection>
+      <PolicySection title="Prices and payment">
+        <p>
+          Prices are shown at checkout in your region&apos;s currency and may
+          change without notice. Orders can be paid by cash on delivery or by
+          the online methods shown at checkout.
+        </p>
+      </PolicySection>
+      <PolicySection title="Products">
+        <p>
+          We show colours and details as accurately as we can, but screens
+          vary and small differences from the photos are possible.
+        </p>
+      </PolicySection>
+      <PolicySection title="Delivery, returns and refunds">
+        <p>
+          Delivery times are estimates. Returns, exchanges and refunds follow
+          our shipping and return policies.
+        </p>
+      </PolicySection>
     </PolicyPage>
   )
 }

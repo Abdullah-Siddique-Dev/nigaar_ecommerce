@@ -1,7 +1,11 @@
 import { Metadata } from "next"
 
 import { STORE_NAME } from "@lib/util/site"
-import { PlaceholderNotice, PolicyPage } from "@modules/policies/templates"
+import {
+  PlaceholderNotice,
+  PolicyPage,
+  PolicySection,
+} from "@modules/policies/templates"
 
 export const dynamic = "force-static"
 export const revalidate = 60
@@ -16,9 +20,13 @@ export default function ContactPage() {
     <PolicyPage title="Contact">
       <PlaceholderNotice />
       <p>
-        Questions about an order, shipping or returns? Contact {STORE_NAME}{" "}
-        customer service and include your order number.
+        Questions about an order, sizing, delivery or returns? The{" "}
+        {STORE_NAME} team is happy to help. Please include your order number
+        so we can find your order quickly.
       </p>
+      <PolicySection title="Get in touch">
+        <p>Our email and WhatsApp contact details will be published here.</p>
+      </PolicySection>
     </PolicyPage>
   )
 }

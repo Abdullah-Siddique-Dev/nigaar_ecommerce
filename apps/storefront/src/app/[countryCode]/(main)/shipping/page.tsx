@@ -2,8 +2,10 @@ import { Metadata } from "next"
 
 import { getStorePolicies } from "@lib/data/store-policies"
 import {
+  PlaceholderNotice,
   PoliciesUnavailable,
   PolicyPage,
+  PolicySection,
   ShippingSummary,
 } from "@modules/policies/templates"
 
@@ -23,20 +25,40 @@ export default async function ShippingPage(props: {
 
   return (
     <PolicyPage title="Shipping information">
+      <PlaceholderNotice />
       {current ? (
-        <>
+        <PolicySection title="Rates and delivery times">
           <p>
             Orders to {countryCode.toUpperCase()} ship with the following rates
-            and delivery times.
+            and delivery times. Available methods and the final cost are shown
+            at checkout before you place your order.
           </p>
           <ShippingSummary policies={current} currencyCode={currencyCode} />
-          <p className="text-ui-fg-subtle">
-            Available shipping methods and final costs are shown at checkout.
-          </p>
-        </>
+        </PolicySection>
       ) : (
         <PoliciesUnavailable />
       )}
+      <PolicySection title="Delivery options">
+        <p>
+          Choose Standard or Express delivery at checkout. Express is the
+          faster option where available. Delivery to remote areas may take
+          longer than the times shown above.
+        </p>
+      </PolicySection>
+      <PolicySection title="Cash on delivery">
+        <p>
+          Pay in cash when your order arrives. Please keep the exact amount
+          ready; our courier partner may not carry change. Orders that are
+          refused at the door may affect future cash on delivery orders.
+        </p>
+      </PolicySection>
+      <PolicySection title="Order tracking">
+        <p>
+          Once your order is dispatched you will receive a confirmation by
+          email. Signed-in customers can see every order under Account &gt;
+          Orders.
+        </p>
+      </PolicySection>
     </PolicyPage>
   )
 }
