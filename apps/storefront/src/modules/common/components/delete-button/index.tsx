@@ -32,11 +32,17 @@ const DeleteButton = ({
       )}
     >
       <button
-        className="flex gap-x-1 text-ui-fg-subtle hover:text-ui-fg-base cursor-pointer"
+        type="button"
+        aria-label={children ? undefined : "Remove from cart"}
+        className={clx(
+          "flex items-center gap-x-1 text-ui-fg-subtle hover:text-ui-fg-base cursor-pointer",
+          // On its own the icon is too small to tap
+          { "h-11 w-11 justify-center": !children }
+        )}
         onClick={() => handleDelete(id)}
       >
         {isDeleting ? <Spinner className="animate-spin" /> : <Trash />}
-        <span>{children}</span>
+        {children && <span>{children}</span>}
       </button>
     </div>
   )

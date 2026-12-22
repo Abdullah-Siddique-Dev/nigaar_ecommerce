@@ -84,7 +84,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
 
       {type === "full" && (
         <Table.Cell className="!pr-0 small:!pr-6">
-          <div className="flex gap-2 items-center justify-end small:justify-start small:w-28">
+          <div className="flex gap-1 items-center justify-end small:justify-start small:w-28 small:-ml-3.5">
             <DeleteButton id={item.id} data-testid="product-delete-button" />
             <CartItemSelect
               value={item.quantity}

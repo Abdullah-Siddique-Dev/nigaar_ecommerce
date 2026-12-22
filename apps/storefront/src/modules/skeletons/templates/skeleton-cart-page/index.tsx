@@ -9,9 +9,9 @@ const SkeletonCartPage = () => {
   return (
     <div className="py-12">
       <div className="content-container">
-        <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-40">
-          <div className="flex flex-col bg-white p-6 gap-y-6">
-            <div className="bg-white flex items-start justify-between">
+        <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-12 medium:gap-x-24">
+          <div className="flex flex-col py-6 gap-y-6">
+            <div className="flex items-start justify-between">
               <div className="flex flex-col gap-y-2">
                 <div className="w-60 h-8 bg-nigaar-stone animate-pulse" />
                 <div className="w-48 h-6 bg-nigaar-stone animate-pulse" />
@@ -31,13 +31,13 @@ const SkeletonCartPage = () => {
                       <div className="w-10 h-6 bg-nigaar-stone animate-pulse" />
                     </Table.HeaderCell>
                     <Table.HeaderCell></Table.HeaderCell>
-                    <Table.HeaderCell>
-                      <div className="w-16 h-6 bg-nigaar-stone animate-pulse" />
+                    <Table.HeaderCell className="!pr-0 small:!pr-6">
+                      <div className="ml-auto small:ml-0 w-16 h-6 bg-nigaar-stone animate-pulse" />
                     </Table.HeaderCell>
-                    <Table.HeaderCell>
+                    <Table.HeaderCell className="hidden small:table-cell">
                       <div className="w-12 h-6 bg-nigaar-stone animate-pulse" />
                     </Table.HeaderCell>
-                    <Table.HeaderCell className="!pr-0">
+                    <Table.HeaderCell className="!pr-0 hidden small:table-cell">
                       <div className="flex justify-end">
                         <div className="w-12 h-6 bg-nigaar-stone animate-pulse" />
                       </div>
@@ -52,7 +52,7 @@ const SkeletonCartPage = () => {
               </Table>
             </div>
           </div>
-          <div className="flex flex-col gap-y-8">
+          <div className="flex flex-col gap-y-8 py-6">
             <SkeletonOrderSummary />
             <SkeletonCodeForm />
           </div>
