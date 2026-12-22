@@ -2,6 +2,53 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+/*
+ * Nigaar theme. Overrides the Medusa UI preset's light-mode variables so every
+ * ui-* colour class (text, backgrounds, borders, buttons) uses the brand
+ * palette: cream #F4F0E9, sand #E8E1D5, stone #CFC6B8, taupe #7D7062,
+ * ink #151413.
+ */
+@layer base {
+  :root {
+    --fg-base: #151413;
+    --fg-subtle: #5c534a;
+    --fg-muted: #7d7062;
+    --fg-disabled: #a89e92;
+    --fg-interactive: #151413;
+    --fg-interactive-hover: #000000;
+    --fg-on-color: #ffffff;
+    --fg-on-inverted: #ffffff;
+
+    --bg-base: #f4f0e9;
+    --bg-base-hover: #ede7dd;
+    --bg-base-pressed: #e8e1d5;
+    --bg-subtle: #ede7dd;
+    --bg-subtle-hover: #e8e1d5;
+    --bg-subtle-pressed: #e1d9cb;
+    --bg-component: #e8e1d5;
+    --bg-component-hover: #e1d9cb;
+    --bg-component-pressed: #d8cfbf;
+    --bg-field: #fbf9f5;
+    --bg-field-hover: #f7f3ec;
+    --bg-field-component: #fbf9f5;
+    --bg-field-component-hover: #f7f3ec;
+    --bg-highlight: #e8e1d5;
+    --bg-highlight-hover: #e1d9cb;
+    --bg-interactive: #151413;
+    --bg-disabled: #ede7dd;
+
+    --border-base: #cfc6b8;
+    --border-strong: #a89e92;
+    --border-interactive: #151413;
+    --border-menu-top: #cfc6b8;
+    --border-menu-bot: #cfc6b8;
+  }
+
+  body {
+    @apply bg-nigaar-cream text-nigaar-ink;
+  }
+}
+
 @layer utilities {
   /* Chrome, Safari and Opera */
   .no-scrollbar::-webkit-scrollbar {
@@ -37,7 +84,7 @@
   select:-webkit-autofill:focus {
     border: 1px solid #212121;
     -webkit-text-fill-color: #212121;
-    -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    -webkit-box-shadow: 0 0 0px 1000px #fbf9f5 inset;
     transition: background-color 5000s ease-in-out 0s;
   }
 
@@ -55,7 +102,27 @@
   }
 
   .contrast-btn {
-    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
+    @apply px-4 py-2 border border-nigaar-ink hover:bg-nigaar-ink hover:text-white transition-colors duration-200 ease-in;
+  }
+
+  /* Page title used on every non-home page. */
+  .page-title {
+    @apply font-display font-medium uppercase tracking-[0.02em] text-nigaar-ink text-4xl small:text-5xl leading-tight;
+  }
+
+  /* Section heading inside a page (Summary, Delivery, Payment...). */
+  .section-title {
+    @apply font-display font-medium uppercase tracking-[0.04em] text-nigaar-ink text-2xl small:text-3xl leading-tight;
+  }
+
+  /* Small uppercase label (Sort by, Select size, table headers). */
+  .label-caps {
+    @apply text-[11px] uppercase tracking-[0.2em] text-nigaar-taupe;
+  }
+
+  /* Text link: ink with underline. */
+  .link-ink {
+    @apply text-nigaar-ink underline underline-offset-4 decoration-1 hover:decoration-2;
   }
 
   .text-xsmall-regular {

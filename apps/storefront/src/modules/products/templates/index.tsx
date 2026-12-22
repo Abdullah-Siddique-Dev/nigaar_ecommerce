@@ -31,14 +31,14 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         className="content-container  flex flex-col small:flex-row small:items-start py-6 relative"
         data-testid="product-container"
       >
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-6">
+        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:w-[300px] small:shrink-0 w-full py-8 gap-y-6">
           <ProductInfo product={product} />
           <ProductTabs product={product} />
         </div>
-        <div className="block w-full relative">
+        <div className="block w-full relative small:flex-1 small:min-w-0">
           <VariantImageGallery product={product} />
         </div>
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-12">
+        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:w-[300px] small:shrink-0 w-full py-8 gap-y-12">
           <ProductOnboardingCta />
           <ProductActions product={product} region={region} />
         </div>
