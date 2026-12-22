@@ -49,7 +49,7 @@ export default async function Nav() {
 
       <header className="relative h-16 mx-auto border-b duration-200 bg-nigaar-cream border-nigaar-stone/60">
         <nav className="content-container text-[11px] uppercase tracking-[0.18em] text-nigaar-ink flex items-center justify-between w-full h-full">
-          <div className="flex-1 basis-0 h-full flex items-center gap-x-8">
+          <div className="flex-1 basis-0 h-full flex items-center gap-x-6 medium:gap-x-8 small:pr-6">
             <div className="h-full">
               <SideMenu
                 regions={regions}
@@ -57,7 +57,7 @@ export default async function Nav() {
                 currentLocale={currentLocale}
               />
             </div>
-            <ul className="hidden small:flex items-center gap-x-6">
+            <ul className="hidden small:flex items-center gap-x-4 medium:gap-x-6">
               {topCategories.map((category) => (
                 <li key={category.id}>
                   <LocalizedClientLink
@@ -81,7 +81,7 @@ export default async function Nav() {
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-3 small:gap-x-5 h-full flex-1 basis-0 justify-end">
+          <div className="flex items-center gap-x-3 small:gap-x-5 h-full flex-1 basis-0 justify-end small:pl-6">
             <Search />
             <LocalizedClientLink
               className="hidden small:flex items-center hover:opacity-60"
