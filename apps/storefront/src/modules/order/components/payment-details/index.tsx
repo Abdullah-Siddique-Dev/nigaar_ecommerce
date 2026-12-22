@@ -1,6 +1,6 @@
 import { Container, Heading, Text } from "@modules/common/components/ui"
 
-import { getPaymentInfo, isStripeLike } from "@lib/constants"
+import { getPaymentInfo, isManual, isStripeLike } from "@lib/constants"
 import Divider from "@modules/common/components/divider"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
@@ -11,6 +11,8 @@ type PaymentDetailsProps = {
 
 const PaymentDetails = ({ order }: PaymentDetailsProps) => {
   const payment = order.payment_collections?.[0].payments?.[0]
+  // Cash on delivery stays unpaid until the payment is captured in the admin
+  const isDueOnDelivery = isManual(payment?.provider_id) && !payment?.captured_at
 
   return (
     <div>
@@ -45,9 +47,13 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                     : `${convertToLocale({
                         amount: payment.amount,
                         currency_code: order.currency_code,
-                      })} paid at ${new Date(
-                        payment.created_at ?? ""
-                      ).toLocaleString()}`}
+                      })} ${
+                        isDueOnDelivery
+                          ? "to pay in cash on delivery"
+                          : `paid at ${new Date(
+                              payment.captured_at ?? payment.created_at ?? ""
+                            ).toLocaleString()}`
+                      }`}
                 </Text>
               </div>
             </div>
