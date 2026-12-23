@@ -1,32 +1,10 @@
 /*
- * Nigaar theme for the Medusa Admin: the storefront's cream, ink and espresso
- * palette, square corners and fonts. It only overrides the admin's own design
- * variables. Medusa declares those inside cascade layers, so these unlayered
- * rules win without !important.
+ * Nigaar theme for the Medusa Admin. The colors come from palettes.css; this
+ * file maps them to the admin's own design variables, and sets the text sizes
+ * and the layout of the side menu and login page. Medusa declares its variables
+ * inside cascade layers, so these unlayered rules win without !important.
  */
-
-@font-face {
-  font-family: "Nigaar Sans";
-  font-weight: 100 900;
-  font-display: swap;
-  /* Jost runs small: scale it to the size of the admin's default font. */
-  size-adjust: 108%;
-  src: url("../fonts/jost-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Nigaar Sans";
-  font-weight: 100 900;
-  font-display: swap;
-  size-adjust: 108%;
-  src: url("../fonts/jost-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
-    U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+@import "./palettes.css";
 
 @font-face {
   font-family: "Nigaar Display";
@@ -36,16 +14,13 @@
 }
 
 :root {
-  --nigaar-sans: "Nigaar Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --nigaar-display: "Nigaar Display", Didot, Georgia, serif;
 
-  /* Square corners. Fully round shapes (dots, switches) keep their radius. */
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
 }
 
 /*
@@ -59,169 +34,170 @@
   }
 }
 
-/* Light theme: cream pages, lighter cream cards, ink text and buttons. */
+/* Light and dark share these: palettes.css has a dark version of each color. */
+:root {
+  --fg-base: var(--palette-text);
+  --fg-subtle: var(--palette-text-subtle);
+  --fg-muted: var(--palette-text-muted);
+  --fg-disabled: color-mix(in srgb, var(--palette-text-muted) 65%, var(--palette-card));
+  --fg-interactive: var(--palette-link);
+  --fg-interactive-hover: color-mix(in srgb, var(--palette-link) 75%, var(--palette-text));
+  --fg-on-inverted: var(--palette-on-accent);
+
+  --bg-subtle: var(--palette-page);
+  --bg-subtle-hover: color-mix(in srgb, var(--palette-text) 5%, var(--palette-page));
+  --bg-subtle-pressed: color-mix(in srgb, var(--palette-text) 9%, var(--palette-page));
+  --bg-base: var(--palette-card);
+  --bg-base-hover: color-mix(in srgb, var(--palette-text) 4%, var(--palette-card));
+  --bg-base-pressed: color-mix(in srgb, var(--palette-text) 8%, var(--palette-card));
+  --bg-component: var(--palette-raised);
+  --bg-component-hover: color-mix(in srgb, var(--palette-text) 5%, var(--palette-raised));
+  --bg-component-pressed: color-mix(in srgb, var(--palette-text) 9%, var(--palette-raised));
+  --bg-field: var(--palette-field);
+  --bg-field-hover: color-mix(in srgb, var(--palette-text) 3%, var(--palette-field));
+  --bg-field-component: var(--palette-field);
+  --bg-field-component-hover: color-mix(in srgb, var(--palette-text) 3%, var(--palette-field));
+  --bg-highlight: color-mix(in srgb, var(--palette-accent) 10%, var(--palette-card));
+  --bg-highlight-hover: color-mix(in srgb, var(--palette-accent) 16%, var(--palette-card));
+  --bg-interactive: var(--palette-accent);
+  --bg-disabled: color-mix(in srgb, var(--palette-text) 6%, var(--palette-card));
+  --bg-overlay: rgba(8, 10, 16, 0.5);
+  --bg-switch-off: var(--palette-line-strong);
+  --bg-switch-off-hover: color-mix(in srgb, var(--palette-text) 12%, var(--palette-line-strong));
+
+  --border-base: var(--palette-line);
+  --border-strong: var(--palette-line-strong);
+  --border-interactive: var(--palette-accent);
+  --border-menu-top: var(--palette-line);
+  --border-menu-bot: var(--palette-card);
+
+  --button-neutral: var(--palette-card);
+  --button-neutral-hover: color-mix(in srgb, var(--palette-text) 5%, var(--palette-card));
+  --button-neutral-pressed: color-mix(in srgb, var(--palette-text) 9%, var(--palette-card));
+  --button-inverted: var(--palette-accent);
+  --button-inverted-hover: var(--palette-accent-hover);
+  --button-inverted-pressed: var(--palette-accent-hover);
+  --button-transparent-hover: color-mix(in srgb, var(--palette-text) 6%, transparent);
+  --button-transparent-pressed: color-mix(in srgb, var(--palette-text) 10%, transparent);
+
+  --tag-neutral-bg: color-mix(in srgb, var(--palette-text) 6%, var(--palette-card));
+  --tag-neutral-bg-hover: color-mix(in srgb, var(--palette-text) 10%, var(--palette-card));
+  --tag-neutral-border: var(--palette-line);
+  --tag-neutral-icon: var(--palette-text-muted);
+  --tag-neutral-text: var(--palette-text-subtle);
+
+  /* Flat surfaces: a hairline, and a shadow only on what floats. */
+  --elevation-card-rest: 0 0 0 1px var(--palette-line);
+  --elevation-card-hover: 0 0 0 1px var(--palette-line-strong);
+  --elevation-flyout: 0 0 0 1px var(--palette-line), 0 8px 24px rgba(8, 10, 16, 0.14);
+  --elevation-tooltip: 0 0 0 1px var(--palette-line), 0 4px 12px rgba(8, 10, 16, 0.14);
+  --elevation-modal: 0 0 0 1px var(--palette-line), 0 16px 48px rgba(8, 10, 16, 0.22);
+  --borders-base: 0 0 0 1px var(--palette-line-strong);
+  --borders-focus: 0 0 0 2px var(--palette-card), 0 0 0 4px var(--palette-link);
+  --borders-interactive-with-active: 0 0 0 1px var(--palette-accent),
+    0 0 0 4px color-mix(in srgb, var(--palette-accent) 22%, transparent);
+  --borders-interactive-with-focus: 0 0 0 2px var(--palette-card),
+    0 0 0 4px var(--palette-link);
+  --borders-interactive-with-shadow: 0 0 0 1px var(--palette-accent);
+  --buttons-neutral: 0 0 0 1px var(--palette-line-strong);
+  --buttons-neutral-focus: 0 0 0 1px var(--palette-line-strong),
+    0 0 0 2px var(--palette-card), 0 0 0 4px var(--palette-link);
+  --buttons-inverted: 0 0 0 1px var(--palette-accent);
+  --buttons-inverted-focus: 0 0 0 2px var(--palette-card),
+    0 0 0 4px var(--palette-link);
+}
+
+/* Status dots, dark enough to see on white. */
 :root:not(.dark) {
-  --fg-base: #151413;
-  --fg-subtle: #5c534a;
-  --fg-muted: #6f6357;
-  --fg-disabled: #a89e92;
-  --fg-interactive: #151413;
-  --fg-interactive-hover: #5c534a;
-  --fg-on-color: #ffffff;
-  --fg-on-inverted: #f4f0e9;
-
-  --bg-subtle: #f4f0e9;
-  --bg-subtle-hover: #ebe5da;
-  --bg-subtle-pressed: #e1d9cb;
-  --bg-base: #fbf9f5;
-  --bg-base-hover: #f4f0e9;
-  --bg-base-pressed: #e8e1d5;
-  --bg-component: #f4f0e9;
-  --bg-component-hover: #ebe5da;
-  --bg-component-pressed: #e1d9cb;
-  --bg-field: #f7f3ec;
-  --bg-field-hover: #f1ebe1;
-  --bg-field-component: #fbf9f5;
-  --bg-field-component-hover: #f4f0e9;
-  --bg-highlight: #ebe5da;
-  --bg-highlight-hover: #e1d9cb;
-  --bg-interactive: #151413;
-  --bg-disabled: #ebe5da;
-  --bg-overlay: rgba(36, 30, 25, 0.45);
-  --bg-switch-off: #cfc6b8;
-  --bg-switch-off-hover: #b9ae9e;
-
-  --border-base: #ddd5c8;
-  --border-strong: #b9ae9e;
-  --border-interactive: #151413;
-  --border-menu-top: #ddd5c8;
-  --border-menu-bot: #fbf9f5;
-
-  --button-neutral: #fbf9f5;
-  --button-neutral-hover: #f1ebe1;
-  --button-neutral-pressed: #e8e1d5;
-  --button-inverted: #151413;
-  --button-inverted-hover: #332b24;
-  --button-inverted-pressed: #43392f;
-  --button-transparent-hover: rgba(21, 20, 19, 0.06);
-  --button-transparent-pressed: rgba(21, 20, 19, 0.1);
-
-  --contrast-bg-base: #241e19;
-  --contrast-bg-base-hover: #332b24;
-  --contrast-bg-base-pressed: #43392f;
-  --contrast-bg-subtle: #332b24;
-  --contrast-fg-primary: #f4f0e9;
-  --contrast-fg-secondary: rgba(244, 240, 233, 0.64);
-  --contrast-border-base: rgba(244, 240, 233, 0.16);
-  --contrast-border-top: #241e19;
-  --contrast-border-bot: rgba(244, 240, 233, 0.12);
-
-  --tag-neutral-bg: #ebe5da;
-  --tag-neutral-bg-hover: #e1d9cb;
-  --tag-neutral-border: #ddd5c8;
-  --tag-neutral-icon: #a3978a;
-  --tag-neutral-text: #5c534a;
-
-  /* Flat surfaces: a hairline instead of a shadow. */
-  --elevation-card-rest: 0 0 0 1px #ddd5c8;
-  --elevation-card-hover: 0 0 0 1px #b9ae9e;
-  --elevation-flyout: 0 0 0 1px #cfc6b8, 0 8px 20px rgba(36, 30, 25, 0.1);
-  --elevation-tooltip: 0 0 0 1px #cfc6b8, 0 4px 10px rgba(36, 30, 25, 0.1);
-  --elevation-modal: 0 0 0 1px #cfc6b8, 0 16px 40px rgba(36, 30, 25, 0.16);
-  --borders-base: 0 0 0 1px #cfc6b8;
-  --borders-focus: 0 0 0 1px #fbf9f5, 0 0 0 3px #151413;
-  --borders-interactive-with-active: 0 0 0 1px #151413,
-    0 0 0 4px rgba(21, 20, 19, 0.12);
-  --borders-interactive-with-focus: 0 0 0 1px #151413, 0 0 0 2px #fbf9f5,
-    0 0 0 4px rgba(21, 20, 19, 0.5);
-  --borders-interactive-with-shadow: 0 0 0 1px #151413;
-  --buttons-neutral: 0 0 0 1px #b9ae9e;
-  --buttons-neutral-focus: 0 0 0 1px #b9ae9e, 0 0 0 2px #fbf9f5,
-    0 0 0 4px rgba(21, 20, 19, 0.5);
-  --buttons-inverted: 0 0 0 1px #151413;
-  --buttons-inverted-focus: 0 0 0 1px #151413, 0 0 0 2px #fbf9f5,
-    0 0 0 4px rgba(21, 20, 19, 0.5);
+  --tag-green-icon: #0f9d63;
+  --tag-orange-icon: #d97706;
+  --tag-red-icon: #dc2b4b;
 }
 
-/*
- * Espresso, as in the storefront's side menu and footer: the sidebar in both
- * themes, and every page when someone picks the dark theme.
- */
-.dark,
-aside,
-[role="dialog"]:has(> aside) {
-  --fg-base: #f4f0e9;
-  --fg-subtle: #cfc6b8;
-  --fg-muted: #a89e92;
-  --fg-disabled: #6f6357;
-  --fg-interactive: #f4f0e9;
-  --fg-interactive-hover: #cfc6b8;
-
-  --bg-subtle: #241e19;
-  --bg-subtle-hover: #332b24;
-  --bg-subtle-pressed: #43392f;
-  --bg-base: #3a3128;
-  --bg-base-hover: #43392f;
-  --bg-base-pressed: #51463a;
-  --bg-component: #332b24;
-  --bg-component-hover: #43392f;
-  --bg-component-pressed: #51463a;
-  --button-transparent-hover: rgba(244, 240, 233, 0.08);
-  --button-transparent-pressed: rgba(244, 240, 233, 0.14);
-
-  --border-base: rgba(244, 240, 233, 0.14);
-  --border-strong: rgba(244, 240, 233, 0.26);
-  --border-interactive: #f4f0e9;
-
-  --elevation-card-rest: 0 0 #0000;
-  --borders-focus: 0 0 0 1px #241e19, 0 0 0 3px rgba(244, 240, 233, 0.7);
-
-  color: var(--fg-base);
+/* Tooltips and toasts are dark in light mode, and a raised card in dark mode. */
+:root:not(.dark) {
+  --contrast-bg-base: var(--palette-text);
+  --contrast-bg-base-hover: color-mix(in srgb, #ffffff 12%, var(--palette-text));
+  --contrast-bg-base-pressed: color-mix(in srgb, #ffffff 20%, var(--palette-text));
+  --contrast-bg-subtle: color-mix(in srgb, #ffffff 8%, var(--palette-text));
+  --contrast-border-top: var(--palette-text);
 }
 
+.dark {
+  --contrast-bg-base: color-mix(in srgb, #ffffff 9%, var(--palette-card));
+  --contrast-bg-base-hover: color-mix(in srgb, #ffffff 16%, var(--palette-card));
+  --contrast-bg-base-pressed: color-mix(in srgb, #ffffff 22%, var(--palette-card));
+  --bg-overlay: rgba(0, 0, 0, 0.65);
+}
+
+/* The side menu has its own colors, in both modes and in the phone menu. */
 aside,
 [role="dialog"]:has(> aside) {
+  --fg-base: var(--palette-menu-open-text);
+  --fg-subtle: var(--palette-menu-text);
+  --fg-muted: var(--palette-menu-text-muted);
+  --fg-disabled: var(--palette-menu-text-muted);
+
+  --bg-subtle: var(--palette-menu);
+  --bg-subtle-hover: color-mix(in srgb, var(--palette-menu-text) 12%, var(--palette-menu));
+  --bg-subtle-pressed: color-mix(in srgb, var(--palette-menu-text) 18%, var(--palette-menu));
+  --bg-base: var(--palette-menu-open);
+  --bg-base-hover: var(--palette-menu-open);
+  --bg-base-pressed: var(--palette-menu-open);
+  --bg-component: var(--palette-menu-open);
+  --bg-component-hover: var(--palette-menu-open);
+  --button-transparent-hover: color-mix(in srgb, var(--palette-menu-text) 12%, transparent);
+  --button-transparent-pressed: color-mix(in srgb, var(--palette-menu-text) 18%, transparent);
+
+  --border-base: var(--palette-menu-line);
+  --border-strong: color-mix(in srgb, var(--palette-menu-text) 40%, var(--palette-menu));
+
+  --elevation-card-rest: 0 0 0 1px
+    color-mix(in srgb, var(--palette-menu-open-text) 10%, transparent);
+  --borders-focus: 0 0 0 2px var(--palette-menu),
+    0 0 0 4px var(--palette-menu-title);
+
+  color: var(--palette-menu-title);
   background-color: var(--bg-subtle);
-  scrollbar-color: rgba(244, 240, 233, 0.3) transparent;
+  scrollbar-color: color-mix(in srgb, var(--palette-menu-text) 45%, transparent)
+    transparent;
   scrollbar-width: thin;
 }
 
-/* The rest of the dark theme: cards sit one step above the page. */
-.dark {
-  --fg-on-inverted: #241e19;
-  --bg-base: #2e2720;
-  --bg-base-hover: #3a3128;
-  --bg-base-pressed: #43392f;
-  --bg-highlight: #3a3128;
-  --bg-highlight-hover: #43392f;
-  --bg-interactive: #cfc6b8;
-  --bg-disabled: #332b24;
-  --bg-field-component: #2e2720;
-  --bg-field-component-hover: #3a3128;
-  --bg-overlay: rgba(12, 10, 8, 0.7);
-  --border-menu-top: #2e2720;
-  --button-inverted: #6f6357;
-  --button-inverted-hover: #7d7062;
-  --button-inverted-pressed: #8c7f70;
-  --contrast-bg-base: #3a3128;
-  --contrast-bg-base-hover: #43392f;
-  --contrast-bg-base-pressed: #51463a;
-  --contrast-border-top: #2e2720;
-  --elevation-card-rest: 0 0 0 1px rgba(244, 240, 233, 0.12);
-  --elevation-card-hover: 0 0 0 1px rgba(244, 240, 233, 0.24);
-  --borders-base: 0 0 0 1px rgba(244, 240, 233, 0.16);
-  --borders-interactive-with-active: 0 0 0 1px #f4f0e9,
-    0 0 0 4px rgba(244, 240, 233, 0.16);
-  --buttons-neutral: 0 0 0 1px rgba(244, 240, 233, 0.2);
-  --buttons-inverted: 0 0 0 1px #6f6357;
+/* The line between the side menu and the page. */
+.h-screen.border-e:has(> aside) {
+  border-color: var(--palette-menu-line);
 }
 
-/* Medusa's text styles name their font directly, so match them by class. */
-body,
-.font-sans,
-[class*="txt-"]:not(.font-mono),
-[class*="-core"]:not(.font-mono) {
-  font-family: var(--nigaar-sans);
+/*
+ * Medusa uses its tooltip color for the text of main buttons, and white for the
+ * dot of a switch. Neither shows on the light accent of Graphite's dark mode.
+ */
+.bg-ui-button-inverted:not(:disabled) {
+  color: var(--palette-on-accent);
+}
+
+[role="switch"][data-state="checked"] > span {
+  background-color: var(--palette-on-accent);
+}
+
+/* "Create" is the main action of a list page: show it as a main button. */
+main a[href$="/create"][class*="bg-ui-button-neutral"] {
+  --fg-base: var(--palette-on-accent);
+  --button-neutral: var(--palette-accent);
+  --button-neutral-hover: var(--palette-accent-hover);
+  --button-neutral-pressed: var(--palette-accent-hover);
+  --buttons-neutral: var(--buttons-inverted);
+  --buttons-neutral-focus: var(--buttons-inverted-focus);
+}
+
+/*
+ * The theme button in the top bar replaces the Theme entry of the user menu,
+ * the admin's only menu entry that opens a second menu. Two switches for the
+ * same setting would show different answers.
+ */
+[role="menu"] > [role="menuitem"][aria-haspopup="menu"]:has(> svg) {
+  display: none;
 }
 
 /* Text sizes: 16px for tables, menus and forms, 14px for small labels. */
@@ -260,12 +236,18 @@ body,
 .h1-core {
   font-size: 1.375rem;
   line-height: 1.875rem;
-  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .h2-core {
   font-size: 1.125rem;
   font-weight: 500;
+}
+
+/* Medusa fixes the width of a product's status for its smaller text. */
+main td .w-\[92px\] {
+  width: auto;
 }
 
 /* Keep button text on one line, and whole, on phones. */
@@ -284,12 +266,6 @@ main a[class*="shadow-buttons"] {
   .xl\:max-w-\[440px\] {
     max-width: 27.5rem;
   }
-}
-
-/* Corners that Medusa sets in pixels instead of through the variables. */
-[class*="rounded-["],
-[class*="rounded-["] > div:not(.rounded-full) {
-  border-radius: 0;
 }
 
 /*
@@ -413,11 +389,12 @@ aside > div > .sticky.top-0 [aria-haspopup="menu"] p {
 }
 
 /*
- * Login page, marked by the nigaar-login widget: the same photo and form
- * layout as the storefront's sign in page.
+ * Login page, marked by the nigaar-login widget: the storefront's sign in photo
+ * beside the form.
  */
 .min-h-dvh:has([data-nigaar-login]) {
   position: relative;
+  background-color: var(--palette-card);
 }
 
 .min-h-dvh:has([data-nigaar-login]) > div {
@@ -456,9 +433,7 @@ aside > div > .sticky.top-0 [aria-haspopup="menu"] p {
 
 .min-h-dvh:has([data-nigaar-login]) form button[type="submit"] {
   height: 3rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 1rem;
 }
 
 @media (min-width: 1024px) {
@@ -471,13 +446,12 @@ aside > div > .sticky.top-0 [aria-haspopup="menu"] p {
     position: absolute;
     inset-block: 0;
     inset-inline: 0 50%;
-    background: #e8e1d5
-      url("https://images.unsplash.com/photo-1619603364937-8d7af41ef206?auto=format&fit=crop&w=1400&q=80")
-      top center / cover no-repeat;
+    background: #cdb89c url("../images/sign-in.jpg") top center / cover
+      no-repeat;
   }
 }
 
-/* Thumbnail badge on product photos: ink instead of Medusa's fixed blue. */
+/* Thumbnail badge on product photos: the accent instead of Medusa's blue. */
 svg circle[fill="#2563EB"] {
-  fill: #241e19;
+  fill: var(--palette-accent);
 }

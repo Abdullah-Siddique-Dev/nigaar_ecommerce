@@ -1,7 +1,8 @@
 # Fonts
 
-Jost and Bodoni Moda, the storefront's fonts, as served by Google Fonts. Both
-are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Bodoni Moda, the font of the storefront's wordmark, as served by Google Fonts.
+It is licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
 
-- Jost: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type)
-- Bodoni Moda: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+- Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+
+The other text uses Inter, which Medusa ships with the admin.
