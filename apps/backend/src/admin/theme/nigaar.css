@@ -1,0 +1,368 @@
+/*
+ * Nigaar theme for the Medusa Admin: the storefront's cream, ink and espresso
+ * palette, square corners and fonts. It only overrides the admin's own design
+ * variables. Medusa declares those inside cascade layers, so these unlayered
+ * rules win without !important.
+ */
+
+@font-face {
+  font-family: "Nigaar Sans";
+  font-weight: 100 900;
+  font-display: swap;
+  /* Jost runs small: scale it to the size of the admin's default font. */
+  size-adjust: 108%;
+  src: url("../fonts/jost-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nigaar Sans";
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 108%;
+  src: url("../fonts/jost-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Nigaar Display";
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../fonts/bodoni-moda-latin.woff2") format("woff2");
+}
+
+:root {
+  --nigaar-sans: "Nigaar Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --nigaar-display: "Nigaar Display", Didot, Georgia, serif;
+
+  /* Square corners. Fully round shapes (dots, switches) keep their radius. */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+}
+
+/* Light theme: cream pages, lighter cream cards, ink text and buttons. */
+:root:not(.dark) {
+  --fg-base: #151413;
+  --fg-subtle: #5c534a;
+  --fg-muted: #6f6357;
+  --fg-disabled: #a89e92;
+  --fg-interactive: #151413;
+  --fg-interactive-hover: #5c534a;
+  --fg-on-color: #ffffff;
+  --fg-on-inverted: #f4f0e9;
+
+  --bg-subtle: #f4f0e9;
+  --bg-subtle-hover: #ebe5da;
+  --bg-subtle-pressed: #e1d9cb;
+  --bg-base: #fbf9f5;
+  --bg-base-hover: #f4f0e9;
+  --bg-base-pressed: #e8e1d5;
+  --bg-component: #f4f0e9;
+  --bg-component-hover: #ebe5da;
+  --bg-component-pressed: #e1d9cb;
+  --bg-field: #f7f3ec;
+  --bg-field-hover: #f1ebe1;
+  --bg-field-component: #fbf9f5;
+  --bg-field-component-hover: #f4f0e9;
+  --bg-highlight: #ebe5da;
+  --bg-highlight-hover: #e1d9cb;
+  --bg-interactive: #151413;
+  --bg-disabled: #ebe5da;
+  --bg-overlay: rgba(36, 30, 25, 0.45);
+  --bg-switch-off: #cfc6b8;
+  --bg-switch-off-hover: #b9ae9e;
+
+  --border-base: #ddd5c8;
+  --border-strong: #b9ae9e;
+  --border-interactive: #151413;
+  --border-menu-top: #ddd5c8;
+  --border-menu-bot: #fbf9f5;
+
+  --button-neutral: #fbf9f5;
+  --button-neutral-hover: #f1ebe1;
+  --button-neutral-pressed: #e8e1d5;
+  --button-inverted: #151413;
+  --button-inverted-hover: #332b24;
+  --button-inverted-pressed: #43392f;
+  --button-transparent-hover: rgba(21, 20, 19, 0.06);
+  --button-transparent-pressed: rgba(21, 20, 19, 0.1);
+
+  --contrast-bg-base: #241e19;
+  --contrast-bg-base-hover: #332b24;
+  --contrast-bg-base-pressed: #43392f;
+  --contrast-bg-subtle: #332b24;
+  --contrast-fg-primary: #f4f0e9;
+  --contrast-fg-secondary: rgba(244, 240, 233, 0.64);
+  --contrast-border-base: rgba(244, 240, 233, 0.16);
+  --contrast-border-top: #241e19;
+  --contrast-border-bot: rgba(244, 240, 233, 0.12);
+
+  --tag-neutral-bg: #ebe5da;
+  --tag-neutral-bg-hover: #e1d9cb;
+  --tag-neutral-border: #ddd5c8;
+  --tag-neutral-icon: #a3978a;
+  --tag-neutral-text: #5c534a;
+
+  /* Flat surfaces: a hairline instead of a shadow. */
+  --elevation-card-rest: 0 0 0 1px #ddd5c8;
+  --elevation-card-hover: 0 0 0 1px #b9ae9e;
+  --elevation-flyout: 0 0 0 1px #cfc6b8, 0 8px 20px rgba(36, 30, 25, 0.1);
+  --elevation-tooltip: 0 0 0 1px #cfc6b8, 0 4px 10px rgba(36, 30, 25, 0.1);
+  --elevation-modal: 0 0 0 1px #cfc6b8, 0 16px 40px rgba(36, 30, 25, 0.16);
+  --borders-base: 0 0 0 1px #cfc6b8;
+  --borders-focus: 0 0 0 1px #fbf9f5, 0 0 0 3px #151413;
+  --borders-interactive-with-active: 0 0 0 1px #151413,
+    0 0 0 4px rgba(21, 20, 19, 0.12);
+  --borders-interactive-with-focus: 0 0 0 1px #151413, 0 0 0 2px #fbf9f5,
+    0 0 0 4px rgba(21, 20, 19, 0.5);
+  --borders-interactive-with-shadow: 0 0 0 1px #151413;
+  --buttons-neutral: 0 0 0 1px #b9ae9e;
+  --buttons-neutral-focus: 0 0 0 1px #b9ae9e, 0 0 0 2px #fbf9f5,
+    0 0 0 4px rgba(21, 20, 19, 0.5);
+  --buttons-inverted: 0 0 0 1px #151413;
+  --buttons-inverted-focus: 0 0 0 1px #151413, 0 0 0 2px #fbf9f5,
+    0 0 0 4px rgba(21, 20, 19, 0.5);
+}
+
+/*
+ * Espresso, as in the storefront's side menu and footer: the sidebar in both
+ * themes, and every page when someone picks the dark theme.
+ */
+.dark,
+aside,
+[role="dialog"]:has(> aside) {
+  --fg-base: #f4f0e9;
+  --fg-subtle: #cfc6b8;
+  --fg-muted: #a89e92;
+  --fg-disabled: #6f6357;
+  --fg-interactive: #f4f0e9;
+  --fg-interactive-hover: #cfc6b8;
+
+  --bg-subtle: #241e19;
+  --bg-subtle-hover: #332b24;
+  --bg-subtle-pressed: #43392f;
+  --bg-base: #3a3128;
+  --bg-base-hover: #43392f;
+  --bg-base-pressed: #51463a;
+  --bg-component: #332b24;
+  --bg-component-hover: #43392f;
+  --bg-component-pressed: #51463a;
+  --button-transparent-hover: rgba(244, 240, 233, 0.08);
+  --button-transparent-pressed: rgba(244, 240, 233, 0.14);
+
+  --border-base: rgba(244, 240, 233, 0.14);
+  --border-strong: rgba(244, 240, 233, 0.26);
+  --border-interactive: #f4f0e9;
+
+  --elevation-card-rest: 0 0 #0000;
+  --borders-focus: 0 0 0 1px #241e19, 0 0 0 3px rgba(244, 240, 233, 0.7);
+
+  color: var(--fg-base);
+}
+
+aside,
+[role="dialog"]:has(> aside) {
+  background-color: var(--bg-subtle);
+  scrollbar-color: rgba(244, 240, 233, 0.3) transparent;
+  scrollbar-width: thin;
+}
+
+/* The rest of the dark theme: cards sit one step above the page. */
+.dark {
+  --fg-on-inverted: #241e19;
+  --bg-base: #2e2720;
+  --bg-base-hover: #3a3128;
+  --bg-base-pressed: #43392f;
+  --bg-highlight: #3a3128;
+  --bg-highlight-hover: #43392f;
+  --bg-interactive: #cfc6b8;
+  --bg-disabled: #332b24;
+  --bg-field-component: #2e2720;
+  --bg-field-component-hover: #3a3128;
+  --bg-overlay: rgba(12, 10, 8, 0.7);
+  --border-menu-top: #2e2720;
+  --button-inverted: #6f6357;
+  --button-inverted-hover: #7d7062;
+  --button-inverted-pressed: #8c7f70;
+  --contrast-bg-base: #3a3128;
+  --contrast-bg-base-hover: #43392f;
+  --contrast-bg-base-pressed: #51463a;
+  --contrast-border-top: #2e2720;
+  --elevation-card-rest: 0 0 0 1px rgba(244, 240, 233, 0.12);
+  --elevation-card-hover: 0 0 0 1px rgba(244, 240, 233, 0.24);
+  --borders-base: 0 0 0 1px rgba(244, 240, 233, 0.16);
+  --borders-interactive-with-active: 0 0 0 1px #f4f0e9,
+    0 0 0 4px rgba(244, 240, 233, 0.16);
+  --buttons-neutral: 0 0 0 1px rgba(244, 240, 233, 0.2);
+  --buttons-inverted: 0 0 0 1px #6f6357;
+}
+
+/* Medusa's text styles name their font directly, so match them by class. */
+body,
+.font-sans,
+[class*="txt-"]:not(.font-mono),
+[class*="-core"]:not(.font-mono) {
+  font-family: var(--nigaar-sans);
+}
+
+/* Table, menu and form text: 14px instead of 13px, same line height. */
+.txt-compact-small,
+.txt-compact-small-plus,
+.txt-small,
+.txt-small-plus {
+  font-size: 0.875rem;
+}
+
+.h1-core {
+  font-size: 1.375rem;
+  line-height: 1.875rem;
+  font-weight: 400;
+}
+
+.h2-core {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/* Keep button text on one line, and whole, on phones. */
+main button,
+main a[class*="shadow-buttons"] {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Corners that Medusa sets in pixels instead of through the variables. */
+[class*="rounded-["],
+[class*="rounded-["] > div:not(.rounded-full) {
+  border-radius: 0;
+}
+
+/* Sidebar header: the store name set like the storefront's wordmark. */
+aside > div > .sticky.top-0 [aria-haspopup="menu"] {
+  grid-template-columns: 1fr 15px;
+  padding: 0.25rem 0.5rem;
+}
+
+aside > div > .sticky.top-0 [aria-haspopup="menu"] > :first-child {
+  display: none;
+}
+
+aside > div > .sticky.top-0 [aria-haspopup="menu"] p {
+  font-family: var(--nigaar-display);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/*
+ * Login, invite and reset pages: the wordmark replaces Medusa's logo tile.
+ * Medusa has two tiles, told apart by the size of the logo drawing.
+ */
+.min-h-dvh div:has(> div > svg[viewBox="0 0 400 400"]),
+.min-h-dvh div:has(> svg[viewBox="0 0 36 38"]) {
+  width: auto;
+  height: auto;
+  margin-bottom: 2rem;
+  background: none;
+  box-shadow: none;
+}
+
+.min-h-dvh div:has(> svg[viewBox="0 0 400 400"]) {
+  display: contents;
+}
+
+.min-h-dvh svg[viewBox="0 0 400 400"],
+.min-h-dvh svg[viewBox="0 0 36 38"] {
+  display: none;
+}
+
+.min-h-dvh div:has(> div > svg[viewBox="0 0 400 400"])::before,
+.min-h-dvh div:has(> svg[viewBox="0 0 36 38"])::before {
+  content: "Nigaar";
+  color: var(--fg-base);
+  font-family: var(--nigaar-display);
+  font-size: 1.875rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/*
+ * Login page, marked by the nigaar-login widget: the same photo and form
+ * layout as the storefront's sign in page.
+ */
+.min-h-dvh:has([data-nigaar-login]) {
+  position: relative;
+}
+
+.min-h-dvh:has([data-nigaar-login]) > div {
+  max-width: 380px;
+  align-items: flex-start;
+}
+
+.min-h-dvh:has([data-nigaar-login]) > div > :nth-child(2) {
+  align-items: flex-start;
+  margin-bottom: 1.75rem;
+}
+
+.min-h-dvh:has([data-nigaar-login]) h1 {
+  font-size: 2.125rem;
+  line-height: 1.25;
+}
+
+.min-h-dvh:has([data-nigaar-login]) h1 + p {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.min-h-dvh:has([data-nigaar-login]) form input {
+  height: 3rem;
+  padding-inline: 1rem;
+  font-size: 1rem;
+}
+
+/* Show password button: as tall as the field. */
+.min-h-dvh:has([data-nigaar-login]) form input + div {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+}
+
+.min-h-dvh:has([data-nigaar-login]) form button[type="submit"] {
+  height: 3rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .min-h-dvh:has([data-nigaar-login]) {
+    padding-inline-start: 50%;
+  }
+
+  .min-h-dvh:has([data-nigaar-login])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0 50%;
+    background: #e8e1d5
+      url("https://images.unsplash.com/photo-1619603364937-8d7af41ef206?auto=format&fit=crop&w=1400&q=80")
+      top center / cover no-repeat;
+  }
+}
+
+/* Thumbnail badge on product photos: ink instead of Medusa's fixed blue. */
+svg circle[fill="#2563EB"] {
+  fill: #241e19;
+}
