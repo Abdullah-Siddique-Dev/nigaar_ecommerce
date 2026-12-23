@@ -4,6 +4,11 @@ loadEnv(process.env.NODE_ENV || "development", process.cwd())
 
 const REDIS_URL = process.env.REDIS_URL
 
+// Public address of this server, used in the links of uploaded files.
+const BACKEND_URL = (
+  process.env.MEDUSA_BACKEND_URL || "http://localhost:9000"
+).replace(/\/+$/, "")
+
 // Redis-backed infrastructure modules. Loaded only when REDIS_URL is set,
 // otherwise Medusa keeps its in-memory defaults.
 const redisModules = REDIS_URL
@@ -45,6 +50,21 @@ const redisModules = REDIS_URL
     ]
   : []
 
+// Uploads go to the "static" folder of the running app. In production that
+// folder must be a persistent volume, see DEPLOY.md.
+const fileModule = {
+  resolve: "@medusajs/medusa/file",
+  options: {
+    providers: [
+      {
+        resolve: "@medusajs/medusa/file-local",
+        id: "local",
+        options: { backend_url: `${BACKEND_URL}/static` },
+      },
+    ],
+  },
+}
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
@@ -64,5 +84,5 @@ module.exports = defineConfig({
     disable: process.env.DISABLE_MEDUSA_ADMIN === "true",
     backendUrl: process.env.MEDUSA_BACKEND_URL,
   },
-  modules: redisModules,
+  modules: [...redisModules, fileModule],
 })

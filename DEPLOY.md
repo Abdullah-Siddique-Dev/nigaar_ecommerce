@@ -54,6 +54,8 @@ Generate each secret (PowerShell, run 3 times):
 $b = New-Object byte[] 32; [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); -join ($b | ForEach-Object { '{0:x2}' -f $_ })
 ```
 
+**Volume (uploaded pictures):** Advanced > Volumes / Mounts > Volume Mount, name `nigaar-uploads`, mount path `/app/apps/backend/.medusa/server/static`. Redeploy after adding it. Without it every deploy deletes the pictures uploaded in the admin. `MEDUSA_BACKEND_URL` must be set, the picture links are built from it.
+
 **Domains:** host `nback.theaquasphere.org`, path `/`, container port `9000`, HTTPS on, certificate `Let's Encrypt`.
 
 **Deploy.** On start the container runs `medusa db:migrate` (creates tables, region, publishable key), then `medusa start`.
