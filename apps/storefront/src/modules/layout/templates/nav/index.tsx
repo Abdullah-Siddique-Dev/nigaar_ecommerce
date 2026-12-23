@@ -51,7 +51,7 @@ export default async function Nav() {
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
       <div className="bg-nigaar-taupe text-white">
-        <div className="content-container flex h-8 items-center justify-between text-[10px] uppercase tracking-[0.2em]">
+        <div className="content-container flex h-9 items-center justify-between text-[12px] uppercase tracking-[0.16em] medium:h-10 medium:text-[13px]">
           <span className="hidden small:block">New season now live</span>
           <span className="mx-auto small:mx-0">Designed to endure</span>
           <div className="hidden small:flex items-center gap-x-3">
@@ -66,8 +66,8 @@ export default async function Nav() {
         </div>
       </div>
 
-      <header className="relative h-16 mx-auto border-b duration-200 bg-nigaar-cream border-nigaar-stone/60">
-        <nav className="content-container text-[11px] uppercase tracking-[0.18em] text-nigaar-ink flex items-center justify-between w-full h-full">
+      <header className="relative h-16 small:h-20 mx-auto border-b duration-200 bg-nigaar-cream border-nigaar-stone/60">
+        <nav className="content-container text-[13px] small:text-[12px] medium:text-[14px] large:text-[15px] uppercase tracking-[0.12em] text-nigaar-ink flex items-center justify-between w-full h-full">
           <div className="flex-1 basis-0 h-full flex items-center gap-x-6 medium:gap-x-8 small:pr-6">
             <div className="h-full">
               <SideMenu
@@ -110,7 +110,7 @@ export default async function Nav() {
               aria-label="Account"
               data-testid="nav-account-link"
             >
-              <User />
+              <User className="h-[22px] w-[22px]" />
             </LocalizedClientLink>
             <Suspense
               fallback={

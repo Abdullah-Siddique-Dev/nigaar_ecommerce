@@ -27,7 +27,7 @@ const CartTemplate = ({
               <ItemsTemplate cart={cart} />
             </div>
             <div className="relative">
-              <div className="flex flex-col gap-y-8 sticky top-12">
+              <div className="flex flex-col gap-y-8 sticky top-28">
                 {cart && cart.region && (
                   <>
                     <div className="py-6">

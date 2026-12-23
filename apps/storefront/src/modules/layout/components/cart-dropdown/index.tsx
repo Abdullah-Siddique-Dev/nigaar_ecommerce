@@ -111,11 +111,11 @@ const CartDropdown = ({
       <Popover className="relative h-full">
         <PopoverButton className="h-full">
           <LocalizedClientLink
-            className="flex items-center gap-x-1.5 hover:opacity-60"
+            className="flex items-center gap-x-2 whitespace-nowrap hover:opacity-60"
             href="/cart"
             data-testid="nav-cart-link"
           >
-            <ShoppingBag />
+            <ShoppingBag className="h-[22px] w-[22px]" />
             <span className="hidden small:inline">{`Cart (${totalItems})`}</span>
             <span className="small:hidden">{totalItems}</span>
           </LocalizedClientLink>

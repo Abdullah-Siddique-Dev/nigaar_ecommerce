@@ -91,7 +91,7 @@ const SideMenu = ({
         onClick={open}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="relative h-full flex items-center uppercase tracking-[0.18em] hover:opacity-60"
+        className="relative h-full flex items-center uppercase tracking-[0.12em] hover:opacity-60"
         data-testid="nav-menu-button"
       >
         Menu

@@ -132,7 +132,7 @@ const Search = () => {
         className="flex items-center hover:text-ui-fg-base"
         data-testid="nav-search-button"
       >
-        <MagnifyingGlass />
+        <MagnifyingGlass className="h-[22px] w-[22px]" />
       </Link>
 
       <SearchDrawer isOpen={isOpen} close={close}>
