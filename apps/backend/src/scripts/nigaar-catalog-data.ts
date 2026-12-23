@@ -1,57 +1,13 @@
 /**
  * Placeholder catalog for seed-nigaar-catalog.ts. Prices are in major units
- * (USD). Images are Unsplash photos (Unsplash License), hotlinked from
- * images.unsplash.com. Replace products and images in Medusa Admin.
+ * (USD). The pictures are files of the storefront, in
+ * apps/storefront/public/images/products. Replace products and pictures in
+ * Medusa Admin.
  */
 
-const unsplash = (base: string) => `${base}?auto=format&fit=crop&w=1200&q=80`
+const PICTURES_URL = "https://nigaar.theaquasphere.org/images/products"
 
-const IMAGES = {
-  "outerwear-wool-overcoat":
-    "https://images.unsplash.com/photo-1787045098569-2e17ae871df4",
-  "outerwear-field-jacket":
-    "https://images.unsplash.com/photo-1633931764577-dd4bd5b9304e",
-  "outerwear-quilted-jacket":
-    "https://images.unsplash.com/photo-1788909176149-3c31e90e0923",
-  "outerwear-denim-jacket":
-    "https://images.unsplash.com/photo-1555583743-991174c11425",
-  "knitwear-merino-crewneck":
-    "https://images.unsplash.com/photo-1714023498660-e4c470b285b7",
-  "knitwear-cable-knit":
-    "https://images.unsplash.com/photo-1740151430913-e4d2e39a8a85",
-  "knitwear-cardigan":
-    "https://images.unsplash.com/photo-1611324190899-64438dd49820",
-  "knitwear-turtleneck":
-    "https://images.unsplash.com/photo-1516914943479-89db7d9ae7f2",
-  "shirts-oxford":
-    "https://images.unsplash.com/photo-1529284607059-de6f2f0e661f",
-  "shirts-linen":
-    "https://images.unsplash.com/photo-1792007194806-72a27dd975b0",
-  "shirts-flannel":
-    "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4",
-  "shirts-poplin":
-    "https://images.unsplash.com/photo-1598032895455-526c9e347a87",
-  "trousers-pleated":
-    "https://images.unsplash.com/photo-1789141732594-207d0e61cdf8",
-  "trousers-chinos":
-    "https://images.unsplash.com/photo-1791573391881-98b6b072e7ff",
-  "trousers-denim":
-    "https://images.unsplash.com/photo-1714143136372-ddaf8b606da7",
-  "trousers-linen":
-    "https://images.unsplash.com/photo-1789110520148-bb52ba37759b",
-  "essentials-tee":
-    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
-  "essentials-polo":
-    "https://images.unsplash.com/photo-1586363090844-099253d6a1cb",
-  "essentials-hoodie":
-    "https://images.unsplash.com/photo-1611817757591-c3f345024273",
-  "essentials-sweatshirt":
-    "https://images.unsplash.com/photo-1607160199580-1b0c9b736b66",
-} as const
-
-type ImageKey = keyof typeof IMAGES
-
-const image = (key: ImageKey) => unsplash(IMAGES[key])
+const picture = (handle: string) => `${PICTURES_URL}/${handle}-1.jpg`
 
 export type CatalogCategory = {
   handle: string
@@ -112,7 +68,7 @@ export const CATALOG: CatalogProduct[] = [
       "A long, clean-lined overcoat in a dense wool blend. Notch lapels, a single-breasted front and deep welt pockets.",
     category: "outerwear",
     price: 189,
-    images: [image("outerwear-wool-overcoat")],
+    images: [picture("wool-overcoat")],
   },
   {
     handle: "utility-field-jacket",
@@ -122,7 +78,7 @@ export const CATALOG: CatalogProduct[] = [
       "A four-pocket field jacket in garment-washed cotton twill with a stand collar and adjustable cuffs.",
     category: "outerwear",
     price: 149,
-    images: [image("outerwear-field-jacket")],
+    images: [picture("utility-field-jacket")],
   },
   {
     handle: "quilted-liner-jacket",
@@ -132,7 +88,7 @@ export const CATALOG: CatalogProduct[] = [
       "A light quilted jacket that layers under a coat or wears on its own. Snap front and side pockets.",
     category: "outerwear",
     price: 129,
-    images: [image("outerwear-quilted-jacket")],
+    images: [picture("quilted-liner-jacket")],
   },
   {
     handle: "denim-trucker-jacket",
@@ -142,7 +98,7 @@ export const CATALOG: CatalogProduct[] = [
       "The classic trucker in heavyweight denim that softens with wear. Button front and chest pockets.",
     category: "outerwear",
     price: 99,
-    images: [image("outerwear-denim-jacket")],
+    images: [picture("denim-trucker-jacket")],
   },
   {
     handle: "merino-crewneck",
@@ -152,7 +108,7 @@ export const CATALOG: CatalogProduct[] = [
       "A fine-gauge crewneck in soft merino wool. Light enough for layering, warm enough on its own.",
     category: "knitwear",
     price: 89,
-    images: [image("knitwear-merino-crewneck")],
+    images: [picture("merino-crewneck")],
   },
   {
     handle: "cable-knit-sweater",
@@ -162,7 +118,7 @@ export const CATALOG: CatalogProduct[] = [
       "A heritage cable knit with a relaxed body and ribbed trims, made to be worn for years.",
     category: "knitwear",
     price: 99,
-    images: [image("knitwear-cable-knit")],
+    images: [picture("cable-knit-sweater")],
   },
   {
     handle: "ribbed-cardigan",
@@ -172,7 +128,7 @@ export const CATALOG: CatalogProduct[] = [
       "A textured rib cardigan with horn-effect buttons. Wear it open over a tee or buttoned as a top layer.",
     category: "knitwear",
     price: 95,
-    images: [image("knitwear-cardigan")],
+    images: [picture("ribbed-cardigan")],
   },
   {
     handle: "roll-neck-sweater",
@@ -182,7 +138,7 @@ export const CATALOG: CatalogProduct[] = [
       "A roll neck in brushed wool with a clean, close fit. Pairs with tailoring or denim.",
     category: "knitwear",
     price: 105,
-    images: [image("knitwear-turtleneck")],
+    images: [picture("roll-neck-sweater")],
   },
   {
     handle: "oxford-button-down",
@@ -192,7 +148,7 @@ export const CATALOG: CatalogProduct[] = [
       "A button-down collar shirt in soft oxford cloth. Relaxed enough for weekends, sharp enough for work.",
     category: "shirts",
     price: 65,
-    images: [image("shirts-oxford")],
+    images: [picture("oxford-button-down")],
   },
   {
     handle: "linen-camp-shirt",
@@ -202,7 +158,7 @@ export const CATALOG: CatalogProduct[] = [
       "A breathable linen shirt with a camp collar and straight hem, made for warm days.",
     category: "shirts",
     price: 59,
-    images: [image("shirts-linen")],
+    images: [picture("linen-camp-shirt")],
   },
   {
     handle: "flannel-overshirt",
@@ -212,7 +168,7 @@ export const CATALOG: CatalogProduct[] = [
       "A heavier overshirt in brushed flannel with two chest pockets. Works as a shirt or a light jacket.",
     category: "shirts",
     price: 75,
-    images: [image("shirts-flannel")],
+    images: [picture("flannel-overshirt")],
   },
   {
     handle: "poplin-dress-shirt",
@@ -222,7 +178,7 @@ export const CATALOG: CatalogProduct[] = [
       "A crisp poplin shirt with a spread collar and a clean, tailored fit.",
     category: "shirts",
     price: 69,
-    images: [image("shirts-poplin")],
+    images: [picture("poplin-dress-shirt")],
   },
   {
     handle: "pleated-wool-trousers",
@@ -232,7 +188,7 @@ export const CATALOG: CatalogProduct[] = [
       "Single-pleat trousers in lightweight wool with a high rise and a tapered leg.",
     category: "trousers",
     price: 95,
-    images: [image("trousers-pleated")],
+    images: [picture("pleated-wool-trousers")],
   },
   {
     handle: "relaxed-chinos",
@@ -242,7 +198,7 @@ export const CATALOG: CatalogProduct[] = [
       "Everyday chinos in soft cotton twill with a relaxed, straight leg.",
     category: "trousers",
     price: 69,
-    images: [image("trousers-chinos")],
+    images: [picture("relaxed-chinos")],
   },
   {
     handle: "straight-leg-denim",
@@ -252,7 +208,7 @@ export const CATALOG: CatalogProduct[] = [
       "A straight-leg jean in mid-weight denim with a classic five-pocket build.",
     category: "trousers",
     price: 79,
-    images: [image("trousers-denim")],
+    images: [picture("straight-leg-denim")],
   },
   {
     handle: "drawstring-linen-trousers",
@@ -262,7 +218,7 @@ export const CATALOG: CatalogProduct[] = [
       "Easy linen trousers with a drawstring waist and a wide, relaxed leg.",
     category: "trousers",
     price: 65,
-    images: [image("trousers-linen")],
+    images: [picture("drawstring-linen-trousers")],
   },
   {
     handle: "heavyweight-tee",
@@ -272,7 +228,7 @@ export const CATALOG: CatalogProduct[] = [
       "A boxy, heavyweight tee in dense cotton jersey that holds its shape wash after wash.",
     category: "essentials",
     price: 35,
-    images: [image("essentials-tee")],
+    images: [picture("heavyweight-tee")],
   },
   {
     handle: "pique-polo",
@@ -282,7 +238,7 @@ export const CATALOG: CatalogProduct[] = [
       "A classic polo in textured cotton pique with a two-button placket.",
     category: "essentials",
     price: 45,
-    images: [image("essentials-polo")],
+    images: [picture("pique-polo")],
   },
   {
     handle: "loopback-hoodie",
@@ -292,7 +248,7 @@ export const CATALOG: CatalogProduct[] = [
       "A heavyweight hoodie in loopback cotton with a double-layer hood and kangaroo pocket.",
     category: "essentials",
     price: 75,
-    images: [image("essentials-hoodie")],
+    images: [picture("loopback-hoodie")],
   },
   {
     handle: "crew-sweatshirt",
@@ -302,6 +258,6 @@ export const CATALOG: CatalogProduct[] = [
       "A clean crewneck sweatshirt with ribbed trims and a relaxed fit.",
     category: "essentials",
     price: 65,
-    images: [image("essentials-sweatshirt")],
+    images: [picture("crew-sweatshirt")],
   },
 ]

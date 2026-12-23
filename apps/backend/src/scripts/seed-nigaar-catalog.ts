@@ -1,7 +1,7 @@
 /**
  * Placeholder Nigaar catalog: Pakistan region (USD until switch-to-rupees has
  * run), five clothing categories,
- * twenty products with Unsplash images, and a "New Season" collection.
+ * twenty products with pictures, and a "New Season" collection.
  *
  *   npx medusa exec ./src/scripts/seed-nigaar-catalog.ts
  *
