@@ -60,11 +60,11 @@ export default function CategoryGrid({
                   aria-hidden
                   className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0"
                 />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
-                  <span className="font-display text-xl small:text-2xl uppercase tracking-[0.06em]">
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-3 small:p-4 text-white">
+                  <span className="font-display text-[clamp(1rem,4.8vw,1.25rem)] small:text-xl medium:text-2xl uppercase tracking-[0.06em]">
                     {category.name}
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.22em] opacity-80 group-hover:opacity-100">
+                  <span className="hidden large:inline text-[10px] uppercase tracking-[0.22em] opacity-80 group-hover:opacity-100">
                     Shop &rarr;
                   </span>
                 </div>
