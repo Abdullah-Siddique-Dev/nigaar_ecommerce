@@ -48,6 +48,17 @@
   --radius-3xl: 0;
 }
 
+/*
+ * One size up from Medusa's 16px. Its text, buttons, fields and spacing are
+ * all set in rem, so everything grows together. Phones keep 16px: their page
+ * headers and toolbars have no room to spare.
+ */
+@media (min-width: 640px) {
+  html {
+    font-size: 18px;
+  }
+}
+
 /* Light theme: cream pages, lighter cream cards, ink text and buttons. */
 :root:not(.dark) {
   --fg-base: #151413;
@@ -213,12 +224,37 @@ body,
   font-family: var(--nigaar-sans);
 }
 
-/* Table, menu and form text: 14px instead of 13px, same line height. */
+/* Text sizes: 16px for tables, menus and forms, 14px for small labels. */
 .txt-compact-small,
 .txt-compact-small-plus,
 .txt-small,
-.txt-small-plus {
-  font-size: 0.875rem;
+.txt-small-plus,
+.txt-compact-medium,
+.txt-compact-medium-plus,
+.txt-medium,
+.txt-medium-plus,
+.h3-core {
+  font-size: 0.9rem;
+}
+
+.txt-compact-xsmall,
+.txt-compact-xsmall-plus,
+.txt-xsmall,
+.txt-xsmall-plus {
+  font-size: 0.8rem;
+}
+
+/* Medusa's icons are fixed at 15px. Grow them with the text. */
+:is(aside, main, header, [role="dialog"], [role="menu"], [role="listbox"])
+  svg[width="15"][height="15"] {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Icons inside checkboxes and radio buttons fill a fixed 15px box. */
+:is([role="checkbox"], [role="radio"]) svg[width="15"][height="15"] {
+  width: 15px;
+  height: 15px;
 }
 
 .h1-core {
@@ -239,16 +275,95 @@ main a[class*="shadow-buttons"] {
   white-space: nowrap;
 }
 
+/* Detail pages: a wider right column, so emails and addresses still fit. */
+@media (min-width: 1280px) {
+  .xl\:grid-cols-\[minmax\(0\,1fr\)_440px\] {
+    grid-template-columns: minmax(0, 1fr) 27.5rem;
+  }
+
+  .xl\:max-w-\[440px\] {
+    max-width: 27.5rem;
+  }
+}
+
 /* Corners that Medusa sets in pixels instead of through the variables. */
 [class*="rounded-["],
 [class*="rounded-["] > div:not(.rounded-full) {
   border-radius: 0;
 }
 
-/* Sidebar header: the store name set like the storefront's wordmark. */
+/*
+ * Side menu. Every row uses the same two columns: a 1.5rem box for the icon,
+ * starting 0.5rem in, then the text 0.625rem after it.
+ */
+.h-screen.border-e:has(> aside) {
+  width: 15.5rem;
+}
+
+aside a:has(> .size-6),
+aside button:has(> .size-6),
+aside nav button:has(> svg + .flex-1) {
+  min-height: 2.125rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  column-gap: 0.625rem;
+}
+
+/* Search has no icon box, so its icon takes the same width with margins. */
+aside nav button:has(> svg + .flex-1) > svg {
+  margin-inline: 0.25rem;
+}
+
+/* Sub-pages, such as Collections, line up with the text above them. */
+aside a.pl-\[34px\] {
+  min-height: 1.875rem;
+  padding-inline-start: 2.625rem;
+}
+
+aside li:has(> div > a.pl-\[34px\]) {
+  height: auto;
+}
+
+/*
+ * Settings menu: the back arrow uses the two columns above. The options have
+ * no icons, so their text starts where the icons start.
+ */
+aside a > .px-2.py-1:has(> div > svg) {
+  min-height: 2.125rem;
+  padding-inline: 0.75rem;
+  column-gap: 0.875rem;
+}
+
+aside a.pl-2.py-1 {
+  min-height: 1.875rem;
+  padding-inline: 0.75rem;
+}
+
+aside .h-7.justify-between.px-2 {
+  padding-inline-start: 0.75rem;
+}
+
+/* The signed-in user, at the bottom: same columns and text size. */
+aside button.grid:has(> .size-6) {
+  grid-template-columns: 1.5rem 1fr 1rem;
+}
+
+aside button.grid:has(> .size-6) p {
+  font-size: 0.9rem;
+}
+
+/* The menu has room for larger text on phones. */
+@media (max-width: 639.98px) {
+  aside p.txt-compact-small,
+  aside p.txt-compact-small-plus,
+  aside button.grid:has(> .size-6) p {
+    font-size: 1rem;
+  }
+}
+
+/* Store name: the storefront's wordmark, starting where the icons start. */
 aside > div > .sticky.top-0 [aria-haspopup="menu"] {
-  grid-template-columns: 1fr 15px;
-  padding: 0.25rem 0.5rem;
+  grid-template-columns: 1fr 1rem;
+  padding: 0.25rem 0.75rem;
 }
 
 aside > div > .sticky.top-0 [aria-haspopup="menu"] > :first-child {
@@ -257,7 +372,7 @@ aside > div > .sticky.top-0 [aria-haspopup="menu"] > :first-child {
 
 aside > div > .sticky.top-0 [aria-haspopup="menu"] p {
   font-family: var(--nigaar-display);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   line-height: 1.75rem;
   font-weight: 400;
   letter-spacing: 0.12em;
