@@ -44,12 +44,35 @@
     --border-menu-bot: #cfc6b8;
   }
 
+  /*
+   * Jost has small lowercase letters. This scales body text up so it reads at
+   * the size the px value suggests.
+   */
   body {
-    @apply bg-nigaar-cream text-nigaar-ink;
+    @apply bg-nigaar-cream font-sans text-nigaar-ink;
+    font-size-adjust: 0.5;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-size-adjust: inherit;
   }
 }
 
 @layer utilities {
+  /* These sizes were set by eye for their own font. */
+  .font-display,
+  .font-menu {
+    font-size-adjust: none;
+  }
+
+  /* The Medusa UI text classes name Inter, which this store does not load. */
+  [class*="txt-"]:not(.font-display):not(.font-menu) {
+    font-family: theme("fontFamily.sans");
+  }
+
   /* Chrome, Safari and Opera */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
@@ -117,7 +140,17 @@
 
   /* Small uppercase label (Sort by, Select size, table headers). */
   .label-caps {
-    @apply text-[11px] uppercase tracking-[0.2em] text-nigaar-taupe;
+    @apply text-[12px] uppercase tracking-[0.16em] text-nigaar-taupe;
+  }
+
+  /* Section heading on the home page. */
+  .home-title {
+    @apply font-display font-medium uppercase tracking-[0.01em] text-nigaar-ink text-[2.5rem] small:text-6xl leading-none;
+  }
+
+  /* Primary button: square, ink. */
+  .btn-ink {
+    @apply inline-flex h-12 items-center justify-center bg-nigaar-ink px-8 text-[14px] uppercase tracking-[0.12em] text-white hover:bg-black transition-colors;
   }
 
   /* Text link: ink with underline. */

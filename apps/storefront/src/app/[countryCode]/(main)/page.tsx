@@ -1,12 +1,12 @@
 import { Metadata } from "next"
 
-import BestOf from "@modules/home/components/best-of"
 import CategoryGrid from "@modules/home/components/category-grid"
-import CategoryStrip from "@modules/home/components/category-strip"
 import FeatureBanner from "@modules/home/components/feature-banner"
 import Hero from "@modules/home/components/hero"
-import TrustBadges from "@modules/home/components/trust-badges"
-import { HOME_IMAGERY } from "@modules/home/imagery"
+import NewSeason from "@modules/home/components/new-season"
+import ServiceBand from "@modules/home/components/service-band"
+import { HOME_IMAGERY, HOME_PRODUCTS } from "@modules/home/imagery"
+import { createProductPicker } from "@modules/home/pick-products"
 import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import { listProducts } from "@lib/data/products"
@@ -80,6 +80,13 @@ export default async function Home(props: {
     collections.find((collection) => collection.handle === "new-season") ??
     collections[0] ??
     null
+  const collectionHref = featuredCollection
+    ? `/collections/${featuredCollection.handle}`
+    : "/store"
+  const knitwear = topCategories.find(
+    (category) => category.handle === "knitwear"
+  )
+  const pickProducts = createProductPicker(products)
 
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
   const homeUrl = `${origin}/${countryCode}`
@@ -119,19 +126,23 @@ export default async function Home(props: {
       <Hero
         imageUrl={HOME_IMAGERY.hero.url}
         imageAlt={HOME_IMAGERY.hero.alt}
+        collectionHref={collectionHref}
+        products={pickProducts(HOME_PRODUCTS.hero)}
       />
-      <CategoryStrip categories={topCategories} products={products} />
+      <ServiceBand
+        policies={getRegionPolicies(region)}
+        countryCode={countryCode}
+      />
+      <NewSeason
+        products={pickProducts(HOME_PRODUCTS.newSeason)}
+        total={productResponse.count}
+      />
       <FeatureBanner
-        href={
-          featuredCollection
-            ? `/collections/${featuredCollection.handle}`
-            : "/store"
-        }
+        href={knitwear ? `/categories/${knitwear.handle}` : collectionHref}
         imageUrl={HOME_IMAGERY.banner.url}
         imageAlt={HOME_IMAGERY.banner.alt}
+        products={pickProducts(HOME_PRODUCTS.banner)}
       />
-      <TrustBadges policies={getRegionPolicies(region)} />
-      <BestOf products={products.slice(0, 8)} />
       <CategoryGrid categories={topCategories} products={products} />
     </>
   )
