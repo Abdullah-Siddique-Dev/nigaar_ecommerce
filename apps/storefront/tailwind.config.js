@@ -79,7 +79,7 @@ module.exports = {
         display: ["var(--font-display)", "Didot", "Georgia", "serif"],
         menu: ["var(--font-menu)", "Futura", "Segoe UI", "sans-serif"],
         sans: [
-          "var(--font-menu)",
+          "Inter",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -90,10 +90,6 @@ module.exports = {
         ],
       },
       keyframes: {
-        "photo-reveal": {
-          "0%": { clipPath: "inset(18% 0 0 0)", transform: "translateY(28px)" },
-          "100%": { clipPath: "inset(0)", transform: "translateY(0)" },
-        },
         ring: {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
@@ -175,7 +171,6 @@ module.exports = {
           "accordion-slide-down 300ms cubic-bezier(0.87, 0, 0.13, 1) forwards",
         "accordion-close":
           "accordion-slide-up 300ms cubic-bezier(0.87, 0, 0.13, 1) forwards",
-        "photo-reveal": "photo-reveal 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both",
         enter: "enter 200ms ease-out",
         "slide-in": "slide-in 1.2s cubic-bezier(.41,.73,.51,1.02)",
         leave: "leave 150ms ease-in forwards",

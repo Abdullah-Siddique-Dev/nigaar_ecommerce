@@ -31,7 +31,7 @@ const CheckboxWithLabel: React.FC<CheckboxProps> = ({
       />
       <Label
         htmlFor="checkbox"
-        className="!transform-none !font-normal"
+        className="!transform-none !txt-medium"
       >
         {label}
       </Label>
