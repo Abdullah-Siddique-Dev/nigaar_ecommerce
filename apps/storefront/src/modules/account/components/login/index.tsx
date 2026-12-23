@@ -1,8 +1,9 @@
 import { login } from "@lib/data/customer"
+import AuthError from "@modules/account/components/auth-error"
+import AuthField from "@modules/account/components/auth-field"
 import { LOGIN_VIEW } from "@modules/account/templates/login-template"
-import ErrorMessage from "@modules/checkout/components/error-message"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
-import Input from "@modules/common/components/input"
+import { Button } from "@modules/common/components/ui"
 import { useActionState } from "react"
 
 type Props = {
@@ -13,26 +14,25 @@ const Login = ({ setCurrentView }: Props) => {
   const [message, formAction] = useActionState(login, null)
 
   return (
-    <div
-      className="max-w-sm w-full flex flex-col items-center"
-      data-testid="login-page"
-    >
-      <h1 className="page-title mb-4 text-center">Welcome back</h1>
-      <p className="text-center text-base-regular text-ui-fg-base mb-8">
+    <div className="w-full" data-testid="login-page">
+      <h1 className="text-[34px] leading-tight small:text-[40px]">
+        Welcome back
+      </h1>
+      <p className="mt-2 text-base leading-6 text-ui-fg-subtle">
         Sign in to track orders and check out faster.
       </p>
       {message?.state === "verification_required" && (
         <div
-          className="w-full mb-6 text-center text-base-regular text-ui-fg-base bg-nigaar-sand border border-nigaar-stone p-4"
+          className="mt-6 w-full border border-nigaar-stone bg-nigaar-sand p-4 text-sm leading-6"
           data-testid="login-verification-message"
         >
           We sent a verification link to <strong>{message.email}</strong>.
           Please verify your email, then sign in.
         </div>
       )}
-      <form className="w-full" action={formAction}>
-        <div className="flex flex-col w-full gap-y-2">
-          <Input
+      <form className="mt-8 w-full" action={formAction}>
+        <div className="flex w-full flex-col gap-y-5">
+          <AuthField
             label="Email"
             name="email"
             type="email"
@@ -41,7 +41,7 @@ const Login = ({ setCurrentView }: Props) => {
             required
             data-testid="email-input"
           />
-          <Input
+          <AuthField
             label="Password"
             name="password"
             type="password"
@@ -50,25 +50,28 @@ const Login = ({ setCurrentView }: Props) => {
             data-testid="password-input"
           />
         </div>
-        <ErrorMessage
-          error={message?.state === "error" ? message.error : null}
-          data-testid="login-error-message"
-        />
-        <SubmitButton data-testid="sign-in-button" className="w-full mt-6">
+        <AuthError state={message} data-testid="login-error-message" />
+        <SubmitButton
+          size="large"
+          data-testid="sign-in-button"
+          className="mt-7 w-full !text-[13px]"
+        >
           Sign in
         </SubmitButton>
       </form>
-      <span className="text-center text-ui-fg-base text-small-regular mt-6">
-        Not a member?{" "}
-        <button
+      <div className="mt-8 border-t border-nigaar-stone pt-7">
+        <p className="mb-4 text-base leading-6">New to Nigaar?</p>
+        <Button
+          type="button"
+          variant="secondary"
+          size="large"
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
-          className="underline"
+          className="w-full !text-[13px]"
           data-testid="register-button"
         >
-          Join us
-        </button>
-        .
-      </span>
+          Create an account
+        </Button>
+      </div>
     </div>
   )
 }
