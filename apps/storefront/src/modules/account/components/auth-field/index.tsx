@@ -9,7 +9,7 @@ type AuthFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string
 }
 
-/** Form field for the sign in and create account views: label above the box. */
+/** Form field for the account pages: label above the box. */
 const AuthField = ({ label, type = "text", ...props }: AuthFieldProps) => {
   const id = useId()
   const [visible, setVisible] = useState(false)

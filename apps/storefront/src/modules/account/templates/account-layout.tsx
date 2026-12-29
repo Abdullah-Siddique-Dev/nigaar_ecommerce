@@ -2,16 +2,20 @@ import React from "react"
 
 import UnderlineLink from "@modules/common/components/interactive-link"
 
-import AccountNav from "../components/account-nav"
+import { OrderSummary } from "@lib/data/orders"
 import { HttpTypes } from "@medusajs/types"
+import AccountHeader from "../components/account-header"
+import AccountNav from "../components/account-nav"
 
 interface AccountLayoutProps {
   customer: HttpTypes.StoreCustomer | null
+  orders: OrderSummary | null
   children: React.ReactNode
 }
 
 const AccountLayout: React.FC<AccountLayoutProps> = ({
   customer,
+  orders,
   children,
 }) => {
   // Signed out: the sign in page brings its own full-width layout.
@@ -20,25 +24,22 @@ const AccountLayout: React.FC<AccountLayoutProps> = ({
   }
 
   return (
-    <div className="flex-1 small:py-12" data-testid="account-page">
-      <div className="flex-1 content-container h-full max-w-5xl mx-auto flex flex-col">
-        <div className="grid grid-cols-1  small:grid-cols-[240px_1fr] py-12">
-          <div>
-            <AccountNav customer={customer} />
-          </div>
-          <div className="flex-1">{children}</div>
+    <div className="font-menu text-nigaar-ink" data-testid="account-page">
+      <AccountHeader customer={customer} orders={orders} />
+      <div className="content-container">
+        <div className="grid grid-cols-1 small:grid-cols-[200px_minmax(0,1fr)] small:gap-x-12 medium:gap-x-16">
+          <AccountNav />
+          <div className="py-10 small:py-14">{children}</div>
         </div>
-        <div className="flex flex-col small:flex-row items-end justify-between small:border-t border-nigaar-stone py-12 gap-8">
+        <div className="flex flex-col gap-y-5 border-t border-nigaar-stone py-10 small:flex-row small:items-end small:justify-between small:py-12">
           <div>
-            <h3 className="section-title mb-4">Need help?</h3>
-            <span className="txt-medium">
-              Questions about an order, sizing or delivery? Our team is
-              here to help.
-            </span>
+            <h2 className="section-title mb-3">Need help?</h2>
+            <p className="text-base leading-6 text-ui-fg-subtle">
+              Questions about an order, sizing or delivery? Our team is here to
+              help.
+            </p>
           </div>
-          <div>
-            <UnderlineLink href="/contact">Contact us</UnderlineLink>
-          </div>
+          <UnderlineLink href="/contact">Contact us</UnderlineLink>
         </div>
       </div>
     </div>

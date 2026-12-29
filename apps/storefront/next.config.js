@@ -29,6 +29,21 @@ const nextConfig = {
       },
     ]
   },
+  async redirects() {
+    // Both are tabs of the account settings now.
+    return [
+      {
+        source: "/:countryCode/account/profile",
+        destination: "/:countryCode/account/settings#details",
+        permanent: false,
+      },
+      {
+        source: "/:countryCode/account/addresses",
+        destination: "/:countryCode/account/settings#addresses",
+        permanent: false,
+      },
+    ]
+  },
   async rewrites() {
     return {
       beforeFiles: [

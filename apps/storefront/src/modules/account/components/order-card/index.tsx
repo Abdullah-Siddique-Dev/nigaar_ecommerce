@@ -1,86 +1,69 @@
-import { Button } from "@modules/common/components/ui"
-import { useMemo } from "react"
-
-import Thumbnail from "@modules/products/components/thumbnail"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { formatDate } from "@lib/util/format-date"
 import { convertToLocale } from "@lib/util/money"
+import { getOrderStatus } from "@lib/util/order-status"
 import { HttpTypes } from "@medusajs/types"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Thumbnail from "@modules/products/components/thumbnail"
+
+const MAX_TILES = 4
 
 type OrderCardProps = {
   order: HttpTypes.StoreOrder
 }
 
 const OrderCard = ({ order }: OrderCardProps) => {
-  const numberOfLines = useMemo(() => {
-    return (
-      order.items?.reduce((acc, item) => {
-        return acc + item.quantity
-      }, 0) ?? 0
-    )
-  }, [order])
-
-  const numberOfProducts = useMemo(() => {
-    return order.items?.length ?? 0
-  }, [order])
+  const items = order.items ?? []
+  const quantity = items.reduce((total, item) => total + item.quantity, 0)
+  // The last tile says how many products are left out.
+  const shown = items.length > MAX_TILES ? items.slice(0, MAX_TILES - 1) : items
+  const hidden = items.length - shown.length
 
   return (
-    <div className="flex flex-col border border-nigaar-stone p-5" data-testid="order-card">
-      <div className="font-display uppercase text-xl tracking-[0.04em] mb-1">
-        #<span data-testid="order-display-id">{order.display_id}</span>
-      </div>
-      <div className="flex items-center divide-x divide-nigaar-stone text-small-regular text-ui-fg-base">
-        <span className="pr-2" data-testid="order-created-at">
-          {new Date(order.created_at).toDateString()}
+    <LocalizedClientLink
+      href={`/account/orders/details/${order.id}`}
+      className="flex h-full flex-col border border-nigaar-stone p-5 transition-colors hover:border-nigaar-ink"
+      data-testid="order-card"
+    >
+      <span
+        className="text-sm font-medium uppercase leading-6 tracking-[0.12em]"
+        data-testid="order-status"
+      >
+        {getOrderStatus(order)}
+      </span>
+      <span className="mt-1 font-display text-2xl font-medium uppercase leading-9 tracking-[0.04em]">
+        Order #<span data-testid="order-display-id">{order.display_id}</span>
+      </span>
+      <span className="text-base leading-6 text-ui-fg-subtle">
+        <span data-testid="order-created-at">
+          {formatDate(order.created_at)}
         </span>
-        <span className="px-2" data-testid="order-amount">
-          {convertToLocale({
-            amount: order.total,
-            currency_code: order.currency_code,
-          })}
-        </span>
-        <span className="pl-2">{`${numberOfLines} ${
-          numberOfLines > 1 ? "items" : "item"
-        }`}</span>
-      </div>
-      <div className="grid grid-cols-2 small:grid-cols-4 gap-4 my-4">
-        {order.items?.slice(0, 3).map((i) => {
-          return (
-            <div
-              key={i.id}
-              className="flex flex-col gap-y-2"
-              data-testid="order-item"
-            >
-              <Thumbnail thumbnail={i.thumbnail} images={[]} size="full" />
-              <div className="flex items-center text-small-regular text-ui-fg-base">
-                <span
-                  className="text-ui-fg-base font-semibold"
-                  data-testid="item-title"
-                >
-                  {i.title}
-                </span>
-                <span className="ml-2">x</span>
-                <span data-testid="item-quantity">{i.quantity}</span>
-              </div>
-            </div>
-          )
+        {" · "}
+        {quantity === 1 ? "1 item" : `${quantity} items`}
+      </span>
+      <span className="text-base leading-6" data-testid="order-amount">
+        {convertToLocale({
+          amount: order.total,
+          currency_code: order.currency_code,
         })}
-        {numberOfProducts > 4 && (
-          <div className="w-full h-full flex flex-col items-center justify-center">
-            <span className="text-small-regular text-ui-fg-base">
-              + {numberOfLines - 4}
-            </span>
-            <span className="text-small-regular text-ui-fg-base">more</span>
-          </div>
+      </span>
+      <span className="mt-auto grid grid-cols-4 gap-x-2 pt-5">
+        {shown.map((item) => (
+          <Thumbnail
+            key={item.id}
+            thumbnail={item.thumbnail}
+            alt={item.product_title ?? item.title}
+            size="full"
+            data-testid="order-item"
+          />
+        ))}
+        {!!hidden && (
+          <span className="flex aspect-[3/4] items-center justify-center bg-nigaar-sand text-base">
+            <span aria-hidden>+{hidden}</span>
+            <span className="sr-only">{`and ${hidden} more products`}</span>
+          </span>
         )}
-      </div>
-      <div className="flex justify-end">
-        <LocalizedClientLink href={`/account/orders/details/${order.id}`}>
-          <Button data-testid="order-details-link" variant="secondary">
-            See details
-          </Button>
-        </LocalizedClientLink>
-      </div>
-    </div>
+      </span>
+    </LocalizedClientLink>
   )
 }
 

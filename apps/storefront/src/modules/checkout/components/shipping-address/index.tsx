@@ -78,6 +78,19 @@ const ShippingAddress = ({
       setFormAddress(cart?.shipping_address, cart?.email)
     }
 
+    const defaultAddress = addressesInRegion?.find(
+      (address) => address.is_default_shipping
+    )
+
+    if (
+      cart &&
+      !cart.shipping_address?.address_1 &&
+      !formData["shipping_address.address_1"] &&
+      defaultAddress
+    ) {
+      setFormAddress(defaultAddress as HttpTypes.StoreCartAddress)
+    }
+
     if (cart && !cart.email && customer?.email) {
       setFormAddress(undefined, customer.email)
     }

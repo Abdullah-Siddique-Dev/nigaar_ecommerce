@@ -1,225 +1,81 @@
 "use client"
 
-import { ArrowRightOnRectangle } from "@medusajs/icons"
-import { clx } from "@modules/common/components/ui"
-import { useParams, usePathname } from "next/navigation"
+import { usePathname } from "next/navigation"
+import { useEffect, useRef } from "react"
 
-import { useCustomer } from "@lib/context/customer-context"
-import { signout } from "@lib/data/customer"
-import { HttpTypes } from "@medusajs/types"
+import useSignOut from "@lib/hooks/use-sign-out"
+import { ACCOUNT_LINKS } from "@modules/account/links"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import ChevronDown from "@modules/common/icons/chevron-down"
-import Heart from "@modules/common/icons/heart"
-import MapPin from "@modules/common/icons/map-pin"
-import Package from "@modules/common/icons/package"
-import User from "@modules/common/icons/user"
+import { clx } from "@modules/common/components/ui"
 
-const AccountNav = ({
-  customer,
-}: {
-  customer: HttpTypes.StoreCustomer | null
-}) => {
-  const route = usePathname()
-  const { countryCode } = useParams() as { countryCode: string }
+const ITEM_CLASSES =
+  "flex h-14 items-center whitespace-nowrap border-b-2 text-base transition-colors small:h-11 small:border-b-0 small:border-s-2 small:ps-4"
 
-  const { clearCustomer } = useCustomer()
+/** Beside the account pages on desktop, a row that scrolls sideways on phones. */
+const AccountNav = () => {
+  // Without the country code.
+  const path = usePathname().replace(/^\/[^/]+/, "")
+  const signOut = useSignOut()
+  const list = useRef<HTMLUListElement>(null)
 
-  const handleLogout = async () => {
-    clearCustomer()
-    await signout(countryCode)
-  }
+  useEffect(() => {
+    const active = list.current?.querySelector("[aria-current]")
+
+    if (!list.current || !active) {
+      return
+    }
+
+    // Moves only the row. scrollIntoView could also move the page.
+    const row = list.current.getBoundingClientRect()
+    const tab = active.getBoundingClientRect()
+    list.current.scrollBy({
+      left: tab.left + tab.width / 2 - (row.left + row.width / 2),
+    })
+  }, [path])
 
   return (
-    <div>
-      <div className="small:hidden" data-testid="mobile-account-nav">
-        {route !== `/${countryCode}/account` ? (
-          <LocalizedClientLink
-            href="/account"
-            className="flex items-center gap-x-2 text-small-regular py-2"
-            data-testid="account-main-link"
+    <nav aria-label="Account" data-testid="account-nav">
+      <ul
+        ref={list}
+        className="no-scrollbar -mx-6 flex gap-x-7 overflow-x-auto border-b border-nigaar-stone px-6 small:sticky small:top-28 small:mx-0 small:flex-col small:border-0 small:px-0 small:pt-14"
+      >
+        {ACCOUNT_LINKS.map(({ name, href }) => {
+          const isActive =
+            path === href ||
+            (href !== "/account" && path.startsWith(`${href}/`))
+
+          return (
+            <li key={href}>
+              <LocalizedClientLink
+                href={href}
+                aria-current={isActive ? "page" : undefined}
+                className={clx(
+                  ITEM_CLASSES,
+                  isActive
+                    ? "border-nigaar-ink font-medium text-nigaar-ink"
+                    : "border-transparent text-ui-fg-subtle hover:text-nigaar-ink"
+                )}
+              >
+                {name}
+              </LocalizedClientLink>
+            </li>
+          )
+        })}
+        <li>
+          <button
+            type="button"
+            onClick={signOut}
+            className={clx(
+              ITEM_CLASSES,
+              "border-transparent text-ui-fg-subtle hover:text-nigaar-ink"
+            )}
+            data-testid="logout-button"
           >
-            <>
-              <ChevronDown className="transform rotate-90" />
-              <span>Account</span>
-            </>
-          </LocalizedClientLink>
-        ) : (
-          <>
-            <div className="section-title mb-4 px-8">
-              Hello {customer?.first_name}
-            </div>
-            <div className="text-base-regular">
-              <ul>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/profile"
-                    className="flex items-center justify-between py-4 border-b border-nigaar-stone px-8"
-                    data-testid="profile-link"
-                  >
-                    <>
-                      <div className="flex items-center gap-x-2">
-                        <User size={20} />
-                        <span>Profile</span>
-                      </div>
-                      <ChevronDown className="transform -rotate-90" />
-                    </>
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/addresses"
-                    className="flex items-center justify-between py-4 border-b border-nigaar-stone px-8"
-                    data-testid="addresses-link"
-                  >
-                    <>
-                      <div className="flex items-center gap-x-2">
-                        <MapPin size={20} />
-                        <span>Addresses</span>
-                      </div>
-                      <ChevronDown className="transform -rotate-90" />
-                    </>
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/orders"
-                    className="flex items-center justify-between py-4 border-b border-nigaar-stone px-8"
-                    data-testid="orders-link"
-                  >
-                    <div className="flex items-center gap-x-2">
-                      <Package size={20} />
-                      <span>Orders</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/favorites"
-                    className="flex items-center justify-between py-4 border-b border-nigaar-stone px-8"
-                    data-testid="favorites-link"
-                  >
-                    <div className="flex items-center gap-x-2">
-                      <Heart size={20} />
-                      <span>Favorites</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="flex items-center justify-between py-4 border-b border-nigaar-stone px-8 w-full"
-                    onClick={handleLogout}
-                    data-testid="logout-button"
-                  >
-                    <div className="flex items-center gap-x-2">
-                      <ArrowRightOnRectangle />
-                      <span>Log out</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </>
-        )}
-      </div>
-      <div className="hidden small:block" data-testid="account-nav">
-        <div>
-          <div className="pb-4">
-            <h3 className="label-caps">Account</h3>
-          </div>
-          <div className="text-base-regular">
-            <ul className="flex mb-0 justify-start items-start flex-col gap-y-4">
-              <li>
-                <AccountNavLink
-                  href="/account"
-                  route={route!}
-                  data-testid="overview-link"
-                >
-                  Overview
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/profile"
-                  route={route!}
-                  data-testid="profile-link"
-                >
-                  Profile
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/addresses"
-                  route={route!}
-                  data-testid="addresses-link"
-                >
-                  Addresses
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/orders"
-                  route={route!}
-                  data-testid="orders-link"
-                >
-                  Orders
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/favorites"
-                  route={route!}
-                  data-testid="favorites-link"
-                >
-                  Favorites
-                </AccountNavLink>
-              </li>
-              <li className="text-grey-700">
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  data-testid="logout-button"
-                >
-                  Log out
-                </button>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-type AccountNavLinkProps = {
-  href: string
-  route: string
-  children: React.ReactNode
-  "data-testid"?: string
-}
-
-const AccountNavLink = ({
-  href,
-  route,
-  children,
-  "data-testid": dataTestId,
-}: AccountNavLinkProps) => {
-  const { countryCode }: { countryCode: string } = useParams()
-
-  const active = route.split(countryCode)[1] === href
-  return (
-    <LocalizedClientLink
-      href={href}
-      className={clx("text-ui-fg-subtle hover:text-ui-fg-base", {
-        "text-ui-fg-base font-semibold": active,
-      })}
-      data-testid={dataTestId}
-    >
-      {children}
-    </LocalizedClientLink>
+            Sign out
+          </button>
+        </li>
+      </ul>
+    </nav>
   )
 }
 

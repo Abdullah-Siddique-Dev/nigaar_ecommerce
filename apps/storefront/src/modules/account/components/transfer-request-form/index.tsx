@@ -29,7 +29,7 @@ export default function TransferRequestForm() {
           <Heading level="h3" className="text-xl">
             Order transfers
           </Heading>
-          <p className="text-small-regular text-nigaar-taupe">
+          <p className="text-base leading-6 text-ui-fg-subtle">
             Can&apos;t find the order you are looking for?
             <br /> Connect an order to your account.
           </p>
@@ -42,8 +42,8 @@ export default function TransferRequestForm() {
             <Input className="w-full" name="order_id" placeholder="Order ID" />
             <SubmitButton
               variant="secondary"
-              size="small"
-              className="w-fit whitespace-nowrap self-end"
+              size="large"
+              className="w-fit self-end whitespace-nowrap !text-[13px]"
             >
               Request transfer
             </SubmitButton>
@@ -60,7 +60,7 @@ export default function TransferRequestForm() {
           <div className="flex gap-x-2 items-center">
             <CheckCircleMiniSolid className="w-4 h-4 text-emerald-500" />
             <div className="flex flex-col gap-y-1">
-              <Text className="text-nigaar-ink">
+              <Text className="text-base text-nigaar-ink">
                 Transfer for order {state.order?.id} requested
               </Text>
               <Text className="text-base-regular text-nigaar-taupe">

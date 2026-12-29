@@ -2,8 +2,13 @@
 
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
-import { getAuthHeaders, getCacheOptions } from "./cookies"
+import { getAuthHeaders } from "./cookies"
 import { HttpTypes } from "@medusajs/types"
+
+export type OrderSummary = {
+  count: number
+  latest: HttpTypes.StoreOrder | null
+}
 
 export const retrieveOrder = async (id: string) => {
   const headers = {
@@ -34,10 +39,6 @@ export const listOrders = async (
     ...(await getAuthHeaders()),
   }
 
-  const next = {
-    ...(await getCacheOptions("orders")),
-  }
-
   return sdk.client
     .fetch<HttpTypes.StoreOrderListResponse>(`/store/orders`, {
       method: "GET",
@@ -49,11 +50,30 @@ export const listOrders = async (
         ...filters,
       },
       headers,
-      next,
-      cache: "force-cache",
+      // The delivery status changes in the admin, so always read the current orders
+      cache: "no-store",
     })
     .then(({ orders }) => orders)
     .catch((err) => medusaError(err))
+}
+
+/** How many orders the customer has, and the newest one's status. */
+export const retrieveOrderSummary = async (): Promise<OrderSummary | null> => {
+  const headers = await getAuthHeaders()
+
+  if (!("authorization" in headers)) {
+    return null
+  }
+
+  return sdk.client
+    .fetch<HttpTypes.StoreOrderListResponse>(`/store/orders`, {
+      method: "GET",
+      query: { limit: 1, order: "-created_at", fields: "id,status" },
+      headers,
+      cache: "no-store",
+    })
+    .then(({ orders, count }) => ({ count, latest: orders[0] ?? null }))
+    .catch(() => null)
 }
 
 export const createTransferRequest = async (
