@@ -2,6 +2,7 @@
 
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
+import { getSafeReturnPath, RETURN_PATH_FIELD } from "@lib/util/return-path"
 import { HttpTypes } from "@medusajs/types"
 import { FetchError } from "@medusajs/js-sdk"
 import { revalidateTag } from "next/cache"
@@ -121,7 +122,10 @@ export async function signup(
 
   // Continue by logging in. The login response tells us whether the backend
   // requires email verification — we don't need a storefront-side flag.
-  return completeLogin(customerForm.email, password)
+  return returnAfterLogin(
+    await completeLogin(customerForm.email, password),
+    formData
+  )
 }
 
 export async function login(
@@ -131,7 +135,18 @@ export async function login(
   const email = formData.get("email") as string
   const password = formData.get("password") as string
 
-  return completeLogin(email, password)
+  return returnAfterLogin(await completeLogin(email, password), formData)
+}
+
+/** Goes back to the page that asked the visitor to sign in, if there is one. */
+function returnAfterLogin(result: CustomerAuthState, formData: FormData) {
+  const returnPath = getSafeReturnPath(formData.get(RETURN_PATH_FIELD))
+
+  if (result?.state === "success" && returnPath) {
+    redirect(returnPath)
+  }
+
+  return result
 }
 
 // Logs the customer in and reconciles the customer record. The behavior is
@@ -245,6 +260,14 @@ export async function confirmEmailVerification(
   } catch (error) {
     return { success: false, error: String(error) }
   }
+}
+
+/** Forgets a sign-in that the backend no longer accepts. The cart stays. */
+export async function endExpiredSession() {
+  await removeAuthToken()
+
+  const customerCacheTag = await getCacheTag("customers")
+  revalidateTag(customerCacheTag, { expire: 0 })
 }
 
 export async function signout(countryCode: string) {

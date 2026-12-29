@@ -2,7 +2,14 @@
 
 import { retrieveCustomer } from "@lib/data/customer"
 import { HttpTypes } from "@medusajs/types"
-import React, { createContext, useContext, useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react"
 
 export type SignedInCustomer = Pick<
   HttpTypes.StoreCustomer,
@@ -32,18 +39,34 @@ export const CustomerProvider = ({
   const [clientCustomer, setClientCustomer] = useState<
     SignedInCustomer | null | undefined
   >(undefined)
+  const isAccountPage = /^\/[^/]+\/account(\/|$)/.test(usePathname())
+  const [wasAccountPage, setWasAccountPage] = useState(isAccountPage)
+  const isKnown = useRef(false)
+
+  // Someone who leaves the account pages may just have signed in there. Forget
+  // the old answer before the next page shows, not after: a quick click there
+  // would still count as a guest's.
+  if (wasAccountPage !== isAccountPage) {
+    setWasAccountPage(isAccountPage)
+
+    if (!isAccountPage) {
+      setClientCustomer(undefined)
+    }
+  }
 
   useEffect(() => {
-    if (serverCustomer) {
+    if (serverCustomer || (isAccountPage && isKnown.current)) {
       return
     }
 
     let isCurrent = true
+    setClientCustomer(undefined)
 
     retrieveCustomer()
       .catch(() => null)
       .then((customer) => {
         if (isCurrent) {
+          isKnown.current = true
           setClientCustomer(
             customer && { id: customer.id, first_name: customer.first_name },
           )
@@ -53,7 +76,7 @@ export const CustomerProvider = ({
     return () => {
       isCurrent = false
     }
-  }, [serverCustomer])
+  }, [serverCustomer, isAccountPage])
 
   return (
     <CustomerContext.Provider

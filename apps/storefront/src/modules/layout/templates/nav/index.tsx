@@ -6,11 +6,12 @@ import { getLocale } from "@lib/data/locale-actions"
 import { listProducts } from "@lib/data/products"
 import { listRegions } from "@lib/data/regions"
 import { STORE_NAME } from "@lib/util/site"
-import { User } from "@medusajs/icons"
+import { ShoppingBag, User } from "@medusajs/icons"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import AccountLinks from "@modules/layout/components/account-links"
 import CartButton from "@modules/layout/components/cart-button"
+import FavoritesLink from "@modules/layout/components/favorites-link"
 import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
 
@@ -108,8 +109,9 @@ export default async function Nav() {
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-3 small:gap-x-5 h-full flex-1 basis-0 justify-end small:pl-6">
+          <div className="flex items-center gap-x-2 min-[360px]:gap-x-4 small:gap-x-5 h-full flex-1 basis-0 justify-end small:pl-6">
             <Search />
+            <FavoritesLink />
             <LocalizedClientLink
               className="hidden small:flex items-center hover:opacity-60"
               href="/account"
@@ -121,12 +123,13 @@ export default async function Nav() {
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="hover:opacity-60 flex gap-2"
+                  className="hover:opacity-60 flex items-center gap-2"
                   href="/cart"
+                  aria-label="Cart (0)"
                   data-testid="nav-cart-link"
                 >
+                  <ShoppingBag className="h-[22px] w-[22px]" />
                   <span className="hidden small:inline">Cart (0)</span>
-                  <span className="small:hidden">0</span>
                 </LocalizedClientLink>
               }
             >

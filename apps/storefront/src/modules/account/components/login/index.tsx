@@ -1,4 +1,5 @@
 import { login } from "@lib/data/customer"
+import { RETURN_PATH_FIELD } from "@lib/util/return-path"
 import AuthError from "@modules/account/components/auth-error"
 import AuthField from "@modules/account/components/auth-field"
 import { LOGIN_VIEW } from "@modules/account/templates/login-template"
@@ -8,9 +9,11 @@ import { useActionState } from "react"
 
 type Props = {
   setCurrentView: (view: LOGIN_VIEW) => void
+  /** The page to go back to after signing in. */
+  returnPath: string | null
 }
 
-const Login = ({ setCurrentView }: Props) => {
+const Login = ({ setCurrentView, returnPath }: Props) => {
   const [message, formAction] = useActionState(login, null)
 
   return (
@@ -19,7 +22,7 @@ const Login = ({ setCurrentView }: Props) => {
         Welcome back
       </h1>
       <p className="mt-2 text-base leading-6 text-ui-fg-subtle">
-        Sign in to track orders and check out faster.
+        Sign in to save favorites, track orders and check out faster.
       </p>
       {message?.state === "verification_required" && (
         <div
@@ -31,6 +34,9 @@ const Login = ({ setCurrentView }: Props) => {
         </div>
       )}
       <form className="mt-8 w-full" action={formAction}>
+        {returnPath && (
+          <input type="hidden" name={RETURN_PATH_FIELD} value={returnPath} />
+        )}
         <div className="flex w-full flex-col gap-y-5">
           <AuthField
             label="Email"

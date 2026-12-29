@@ -5,6 +5,7 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import { STORE_NAME } from "@lib/util/site"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import FavoriteButton from "@modules/favorites/components/favorite-button"
 import HoverImage from "@modules/products/components/hover-image"
 
 const IMAGE_SIZES = "(max-width: 1024px) 50vw, 25vw"
@@ -46,7 +47,7 @@ export default function BestOf({
             const category = product.categories?.[0]?.name
 
             return (
-              <li key={product.id}>
+              <li key={product.id} className="group relative">
                 <LocalizedClientLink
                   href={`/products/${product.handle}`}
                   className="group block"
@@ -93,6 +94,11 @@ export default function BestOf({
                     )}
                   </div>
                 </LocalizedClientLink>
+                <FavoriteButton
+                  variant="card"
+                  productId={product.id}
+                  productTitle={product.title}
+                />
               </li>
             )
           })}

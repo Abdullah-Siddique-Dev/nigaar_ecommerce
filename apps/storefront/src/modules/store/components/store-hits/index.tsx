@@ -8,6 +8,7 @@ import useHoverImages from "@lib/hooks/use-hover-images"
 import useSearchSettled from "@lib/hooks/use-search-settled"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Text } from "@modules/common/components/ui"
+import FavoriteButton from "@modules/favorites/components/favorite-button"
 import Thumbnail from "@modules/products/components/thumbnail"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 import SearchPagination from "./pagination"
@@ -80,7 +81,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
         >
           {items.map((hit) =>
             hit.handle ? (
-              <li key={hit.objectID}>
+              <li key={hit.objectID} className="group relative">
                 <LocalizedClientLink
                   href={`/products/${hit.handle}`}
                   className="group"
@@ -102,6 +103,11 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                     </div>
                   </div>
                 </LocalizedClientLink>
+                <FavoriteButton
+                  variant="card"
+                  productId={hit.objectID}
+                  productTitle={hit.title}
+                />
               </li>
             ) : null
           )}

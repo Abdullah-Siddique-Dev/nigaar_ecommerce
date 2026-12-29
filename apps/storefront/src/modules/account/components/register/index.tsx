@@ -7,12 +7,15 @@ import { LOGIN_VIEW } from "@modules/account/templates/login-template"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { signup } from "@lib/data/customer"
+import { RETURN_PATH_FIELD } from "@lib/util/return-path"
 
 type Props = {
   setCurrentView: (view: LOGIN_VIEW) => void
+  /** The page to go back to after signing in. */
+  returnPath: string | null
 }
 
-const Register = ({ setCurrentView }: Props) => {
+const Register = ({ setCurrentView, returnPath }: Props) => {
   const [message, formAction] = useActionState(signup, null)
 
   return (
@@ -33,6 +36,9 @@ const Register = ({ setCurrentView }: Props) => {
         </div>
       )}
       <form className="mt-8 w-full" action={formAction}>
+        {returnPath && (
+          <input type="hidden" name={RETURN_PATH_FIELD} value={returnPath} />
+        )}
         <div className="flex w-full flex-col gap-y-5">
           <div className="grid grid-cols-2 gap-x-4">
             <AuthField

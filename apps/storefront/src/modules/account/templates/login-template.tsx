@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { usePathname, useSearchParams } from "next/navigation"
 
+import { getSafeReturnPath, RETURN_PATH_FIELD } from "@lib/util/return-path"
 import Register from "@modules/account/components/register"
 import Login from "@modules/account/components/login"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -15,18 +16,25 @@ export enum LOGIN_VIEW {
 
 const LoginTemplate = () => {
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   // In the address, so "Join us" links can open the form for new customers.
   const currentView =
-    useSearchParams().get("view") === LOGIN_VIEW.REGISTER
+    searchParams.get("view") === LOGIN_VIEW.REGISTER
       ? LOGIN_VIEW.REGISTER
       : LOGIN_VIEW.SIGN_IN
+  const returnPath = getSafeReturnPath(searchParams.get(RETURN_PATH_FIELD))
 
   // The two forms differ in height, so start each one at its title.
   const showView = (view: LOGIN_VIEW) => {
+    const params = new URLSearchParams({
+      ...(view === LOGIN_VIEW.REGISTER && { view }),
+      ...(returnPath && { [RETURN_PATH_FIELD]: returnPath }),
+    })
+
     window.history.pushState(
       null,
       "",
-      view === LOGIN_VIEW.REGISTER ? `${pathname}?view=${view}` : pathname
+      params.size ? `${pathname}?${params}` : pathname
     )
     window.scrollTo({ top: 0 })
   }
@@ -45,9 +53,9 @@ const LoginTemplate = () => {
       <div className="flex items-center justify-center px-6 py-14 small:px-12 small:py-16">
         <div className="w-full max-w-[400px]">
           {currentView === LOGIN_VIEW.SIGN_IN ? (
-            <Login setCurrentView={showView} />
+            <Login setCurrentView={showView} returnPath={returnPath} />
           ) : (
-            <Register setCurrentView={showView} />
+            <Register setCurrentView={showView} returnPath={returnPath} />
           )}
           <p className="mt-6 text-[15px] leading-6 text-ui-fg-subtle">
             Need help?{" "}

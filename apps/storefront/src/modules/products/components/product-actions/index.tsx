@@ -7,6 +7,7 @@ import { isVariantInStock } from "@lib/util/inventory"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import Divider from "@modules/common/components/divider"
+import FavoriteButton from "@modules/favorites/components/favorite-button"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 import { isEqual } from "lodash"
 import { useParams, usePathname } from "next/navigation"
@@ -211,6 +212,7 @@ export default function ProductActions({
               : "Add to cart"}
           </Button>
         </form>
+        <FavoriteButton variant="wide" productId={product.id} />
         <MobileActions
           product={product}
           variant={selectedVariant}

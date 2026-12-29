@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 
 import { CustomerProvider } from "@lib/context/customer-context"
+import { FavoritesProvider } from "@lib/context/favorites-context"
 import { listCartOptions, retrieveCart } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
 import { getBaseURL } from "@lib/util/env"
@@ -31,20 +32,22 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
         customer && { id: customer.id, first_name: customer.first_name }
       }
     >
-      <Nav />
-      {customer && cart && (
-        <CartMismatchBanner customer={customer} cart={cart} />
-      )}
+      <FavoritesProvider>
+        <Nav />
+        {customer && cart && (
+          <CartMismatchBanner customer={customer} cart={cart} />
+        )}
 
-      {cart && (
-        <FreeShippingPriceNudge
-          variant="popup"
-          cart={cart}
-          shippingOptions={shippingOptions}
-        />
-      )}
-      {props.children}
-      <Footer />
+        {cart && (
+          <FreeShippingPriceNudge
+            variant="popup"
+            cart={cart}
+            shippingOptions={shippingOptions}
+          />
+        )}
+        {props.children}
+        <Footer />
+      </FavoritesProvider>
     </CustomerProvider>
   )
 }
