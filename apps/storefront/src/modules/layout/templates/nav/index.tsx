@@ -9,6 +9,7 @@ import { STORE_NAME } from "@lib/util/site"
 import { User } from "@medusajs/icons"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import AccountLinks from "@modules/layout/components/account-links"
 import CartButton from "@modules/layout/components/cart-button"
 import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
@@ -49,12 +50,14 @@ export default async function Nav() {
   )
 
   return (
-    <div className="sticky top-0 inset-x-0 z-50 group">
+    <>
       <div className="bg-nigaar-taupe text-white">
         <div className="content-container flex h-9 items-center justify-between text-[12px] uppercase tracking-[0.16em] medium:h-10 medium:text-[13px]">
-          <span className="hidden small:block">New season now live</span>
+          <span className="hidden flex-1 basis-0 small:block">
+            New season now live
+          </span>
           <span className="mx-auto small:mx-0">Designed to endure</span>
-          <div className="hidden small:flex items-center gap-x-3">
+          <div className="hidden flex-1 basis-0 small:flex items-center justify-end gap-x-3 whitespace-nowrap">
             <LocalizedClientLink href="/contact" className="hover:opacity-70">
               Track order
             </LocalizedClientLink>
@@ -62,11 +65,14 @@ export default async function Nav() {
             <LocalizedClientLink href="/contact" className="hover:opacity-70">
               Help
             </LocalizedClientLink>
+            <span aria-hidden>|</span>
+            <AccountLinks />
           </div>
         </div>
       </div>
 
-      <header className="relative h-16 small:h-20 mx-auto border-b duration-200 bg-nigaar-cream border-nigaar-stone/60">
+      {/* The bar above scrolls away, the header stays. */}
+      <header className="group sticky top-0 z-50 h-16 small:h-20 border-b duration-200 bg-nigaar-cream border-nigaar-stone/60">
         <nav className="content-container text-[13px] small:text-[12px] medium:text-[14px] large:text-[15px] uppercase tracking-[0.12em] text-nigaar-ink flex items-center justify-between w-full h-full">
           <div className="flex-1 basis-0 h-full flex items-center gap-x-6 medium:gap-x-8 small:pr-6">
             <div className="h-full">
@@ -129,6 +135,6 @@ export default async function Nav() {
           </div>
         </nav>
       </header>
-    </div>
+    </>
   )
 }

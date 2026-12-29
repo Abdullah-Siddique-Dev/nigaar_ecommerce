@@ -77,14 +77,11 @@ const Register = ({ setCurrentView }: Props) => {
         <AuthError state={message} data-testid="register-error" />
         <p className="mt-6 text-sm leading-6 text-ui-fg-subtle">
           By creating an account, you agree to Nigaar&apos;s{" "}
-          <LocalizedClientLink
-            href="/content/privacy-policy"
-            className="link-ink"
-          >
+          <LocalizedClientLink href="/privacy" className="link-ink">
             Privacy Policy
           </LocalizedClientLink>{" "}
           and{" "}
-          <LocalizedClientLink href="/content/terms-of-use" className="link-ink">
+          <LocalizedClientLink href="/terms" className="link-ink">
             Terms of Use
           </LocalizedClientLink>
           .

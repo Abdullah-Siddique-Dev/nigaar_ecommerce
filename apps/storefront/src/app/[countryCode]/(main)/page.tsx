@@ -5,6 +5,8 @@ import CategoryGrid from "@modules/home/components/category-grid"
 import CategoryStrip from "@modules/home/components/category-strip"
 import FeatureBanner from "@modules/home/components/feature-banner"
 import Hero from "@modules/home/components/hero"
+import JoinBand from "@modules/home/components/join-band"
+import ProductRow from "@modules/home/components/product-row"
 import TrustBadges from "@modules/home/components/trust-badges"
 import { HOME_IMAGERY } from "@modules/home/imagery"
 import { listCategories } from "@lib/data/categories"
@@ -18,6 +20,9 @@ import { buildRegionsReturnPolicies } from "@lib/util/store-policies"
 
 export const dynamic = "force-static"
 export const revalidate = 60
+
+const BEST_OF_COUNT = 8
+const ROW_COUNT = 10
 
 export async function generateMetadata(props: {
   params: Promise<{ countryCode: string }>
@@ -81,6 +86,13 @@ export default async function Home(props: {
     collections[0] ??
     null
 
+  const bestOf = products.slice(0, BEST_OF_COUNT)
+  // Start with products the page doesn't show yet.
+  const rowProducts = [...products.slice(BEST_OF_COUNT), ...bestOf].slice(
+    0,
+    ROW_COUNT
+  )
+
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
   const homeUrl = `${origin}/${countryCode}`
   const returnPolicies = buildRegionsReturnPolicies(regions)
@@ -131,8 +143,15 @@ export default async function Home(props: {
         imageAlt={HOME_IMAGERY.banner.alt}
       />
       <TrustBadges policies={getRegionPolicies(region)} />
-      <BestOf products={products.slice(0, 8)} />
+      <BestOf products={bestOf} />
       <CategoryGrid categories={topCategories} products={products} />
+      <ProductRow
+        title="More to explore"
+        href="/store"
+        products={rowProducts}
+        region={region}
+      />
+      <JoinBand storeName={STORE_NAME} />
     </>
   )
 }

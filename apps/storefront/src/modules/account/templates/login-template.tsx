@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { useState } from "react"
+import { usePathname, useSearchParams } from "next/navigation"
 
 import Register from "@modules/account/components/register"
 import Login from "@modules/account/components/login"
@@ -14,11 +14,20 @@ export enum LOGIN_VIEW {
 }
 
 const LoginTemplate = () => {
-  const [currentView, setCurrentView] = useState<LOGIN_VIEW>(LOGIN_VIEW.SIGN_IN)
+  const pathname = usePathname()
+  // In the address, so "Join us" links can open the form for new customers.
+  const currentView =
+    useSearchParams().get("view") === LOGIN_VIEW.REGISTER
+      ? LOGIN_VIEW.REGISTER
+      : LOGIN_VIEW.SIGN_IN
 
   // The two forms differ in height, so start each one at its title.
   const showView = (view: LOGIN_VIEW) => {
-    setCurrentView(view)
+    window.history.pushState(
+      null,
+      "",
+      view === LOGIN_VIEW.REGISTER ? `${pathname}?view=${view}` : pathname
+    )
     window.scrollTo({ top: 0 })
   }
 
