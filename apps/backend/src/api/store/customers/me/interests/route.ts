@@ -3,8 +3,8 @@ import type {
   MedusaResponse,
 } from "@medusajs/framework/http"
 
+import { getInterests } from "../../../../../lib/customer-interests"
 import { setCustomerInterestsWorkflow } from "../../../../../workflows/set-customer-interests"
-import { getInterests } from "./helpers"
 import type { StoreSetInterestsType } from "./validators"
 
 // Medusa lets only signed-in customers through to /store/customers/me. The
@@ -14,7 +14,9 @@ export async function GET(
   req: AuthenticatedMedusaRequest,
   res: MedusaResponse
 ) {
-  res.json(await getInterests(req))
+  res.json({
+    interests: await getInterests(req.scope, req.auth_context.actor_id),
+  })
 }
 
 /** Replaces the customer's whole list. */
@@ -29,5 +31,7 @@ export async function POST(
     },
   })
 
-  res.json(await getInterests(req))
+  res.json({
+    interests: await getInterests(req.scope, req.auth_context.actor_id),
+  })
 }

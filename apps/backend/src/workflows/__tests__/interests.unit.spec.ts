@@ -2,8 +2,8 @@
 import { asValue } from "@medusajs/framework/awilix"
 import { createMedusaContainer, Modules } from "@medusajs/framework/utils"
 
-import { getInterests } from "../../api/store/customers/me/interests/helpers"
 import { StoreSetInterests } from "../../api/store/customers/me/interests/validators"
+import { getInterests } from "../../lib/customer-interests"
 import { INTEREST_MODULE } from "../../modules/interest"
 import removeDeletedCustomerInterests, {
   config,
@@ -196,10 +196,7 @@ describe("a customer's interests", () => {
     await set("ayesha", ["wool"])
     await set("bilal", ["eid"])
 
-    const { interests } = await getInterests({
-      scope: container,
-      auth_context: { actor_id: "ayesha" },
-    } as unknown as Parameters<typeof getInterests>[0])
+    const interests = await getInterests(container, "ayesha")
 
     expect(
       interests.map(({ name, is_selected }) => [name, is_selected]),

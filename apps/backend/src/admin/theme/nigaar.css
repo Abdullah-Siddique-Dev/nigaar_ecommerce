@@ -257,6 +257,21 @@ main a[class*="shadow-buttons"] {
   white-space: nowrap;
 }
 
+/*
+ * Phones: break long titles, such as emails, and put the search of a table
+ * under its filters. Both pushed the page wider than the screen.
+ */
+@media (max-width: 639.98px) {
+  main h1 {
+    overflow-wrap: anywhere;
+  }
+
+  main .justify-between:has(> .max-w-\[60\%\]) {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+}
+
 /* Detail pages: a wider right column, so emails and addresses still fit. */
 @media (min-width: 1280px) {
   .xl\:grid-cols-\[minmax\(0\,1fr\)_440px\] {
