@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import { Suspense } from "react"
 
 import { listOrders } from "@lib/data/orders"
-import NextFavorites from "@modules/account/components/next-favorites"
+import ForYou from "@modules/account/components/for-you"
 import OrderOverview from "@modules/account/components/order-overview"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -10,7 +10,7 @@ const MAX_ORDERS = 3
 
 export const metadata: Metadata = {
   title: "Profile",
-  description: "Your recent orders and products picked for you.",
+  description: "Your recent orders, interests and products picked for you.",
 }
 
 export default async function Profile(props: {
@@ -42,7 +42,7 @@ export default async function Profile(props: {
         </section>
       </div>
       <Suspense>
-        <NextFavorites countryCode={countryCode} />
+        <ForYou countryCode={countryCode} />
       </Suspense>
     </div>
   )

@@ -5,11 +5,7 @@ import { useClearRefinements, useCurrentRefinements } from "react-instantsearch"
 
 import { indexedCurrency, priceAttribute } from "@lib/search-client"
 import { convertToLocale } from "@lib/util/money"
-import {
-  CATEGORY_ATTRIBUTE,
-  LABELS_ATTRIBUTE,
-  OPTION_VALUES_ATTRIBUTE,
-} from "./attributes"
+import { CATEGORY_ATTRIBUTE, OPTION_VALUES_ATTRIBUTE } from "./attributes"
 
 type Refinement = ReturnType<
   typeof useCurrentRefinements
@@ -51,10 +47,6 @@ function refinementLabel(refinement: Refinement, currencyCode: string) {
 
   if (attribute === CATEGORY_ATTRIBUTE) {
     return `Category: ${label}`
-  }
-
-  if (attribute === LABELS_ATTRIBUTE) {
-    return `Label: ${label}`
   }
 
   return label

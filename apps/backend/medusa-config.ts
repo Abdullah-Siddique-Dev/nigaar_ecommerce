@@ -88,5 +88,6 @@ module.exports = defineConfig({
     ...redisModules,
     fileModule,
     { resolve: "./src/modules/favorite" },
+    { resolve: "./src/modules/interest" },
   ],
 })

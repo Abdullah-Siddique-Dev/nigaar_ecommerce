@@ -337,6 +337,43 @@ export async function saveAccountDetails({
   )
 }
 
+export type Interest = {
+  id: string
+  code: string
+  name: string
+  /** The tab that the interest is listed under. */
+  group: string
+  /** A product matches by a tag's value or by a category's handle. */
+  match_by: "tag" | "category"
+  match_value: string
+  is_selected: boolean
+}
+
+/** Every interest on offer, `null` when they could not be loaded. */
+export async function listInterests(): Promise<Interest[] | null> {
+  return sdk.client
+    .fetch<{ interests: Interest[] }>("/store/customers/me/interests", {
+      method: "GET",
+      headers: await getAuthHeaders(),
+      cache: "no-store",
+    })
+    .then(({ interests }) => interests)
+    .catch(() => null)
+}
+
+/** Replaces the customer's whole list. */
+export async function saveInterests(
+  interestIds: string[]
+): Promise<SaveResult> {
+  return saveCustomer((headers) =>
+    sdk.client.fetch("/store/customers/me/interests", {
+      method: "POST",
+      headers,
+      body: { interest_ids: interestIds },
+    })
+  )
+}
+
 export async function changePassword(
   currentPassword: string,
   newPassword: string

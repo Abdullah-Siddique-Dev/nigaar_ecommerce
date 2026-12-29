@@ -3,11 +3,7 @@
 import { useSortBy } from "react-instantsearch"
 
 import FilterRadioGroup from "@modules/common/components/filter-radio-group"
-import {
-  CATEGORY_ATTRIBUTE,
-  LABELS_ATTRIBUTE,
-  getSortOptions,
-} from "./attributes"
+import { CATEGORY_ATTRIBUTE, getSortOptions } from "./attributes"
 import CurrentRefinements from "./current-refinements"
 import OnSaleToggle from "./on-sale-toggle"
 import OptionRefinements from "./option-refinements"
@@ -38,7 +34,6 @@ const StoreRefinements = ({ currencyCode }: { currencyCode: string }) => {
       <PriceRange currencyCode={currencyCode} />
       <OnSaleToggle currencyCode={currencyCode} />
       <RefinementGroup attribute={CATEGORY_ATTRIBUTE} title="Category" />
-      <RefinementGroup attribute={LABELS_ATTRIBUTE} title="Labels" />
     </div>
   )
 }

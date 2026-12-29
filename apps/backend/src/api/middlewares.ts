@@ -4,6 +4,7 @@ import {
   validateAndTransformBody,
 } from '@medusajs/framework/http'
 
+import { StoreSetInterests } from './store/customers/me/interests/validators'
 import { StoreChangePassword } from './store/customers/me/password/validators'
 
 // The product index declares filterable `status` and `sales_channel_ids`, so
@@ -25,6 +26,11 @@ export default defineMiddlewares({
       method: ['POST'],
       matcher: '/store/customers/me/password',
       middlewares: [validateAndTransformBody(StoreChangePassword)],
+    },
+    {
+      method: ['POST'],
+      matcher: '/store/customers/me/interests',
+      middlewares: [validateAndTransformBody(StoreSetInterests)],
     },
   ],
 })
