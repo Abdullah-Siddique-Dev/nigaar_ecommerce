@@ -35,19 +35,19 @@ const HitPrice = ({ hit, currencyCode }: HitPriceProps) => {
 
   return (
     <div
-      className="flex flex-wrap items-center content-start gap-x-2 xsmall:justify-end"
+      className="flex flex-wrap items-center content-start gap-x-2"
       data-testid="product-price"
     >
       {!isRange && on_sale && original_price !== null && (
         <Text
-          className="line-through whitespace-nowrap text-[13px] text-ui-fg-muted"
+          className="line-through whitespace-nowrap text-sm small:text-base text-ui-fg-muted"
           data-testid="original-price"
         >
           {format(original_price)}
         </Text>
       )}
       <Text
-        className={clx("text-[13px] whitespace-nowrap text-nigaar-ink", {
+        className={clx("text-sm small:text-base whitespace-nowrap text-nigaar-ink", {
           "font-medium": on_sale,
         })}
         data-testid="price"

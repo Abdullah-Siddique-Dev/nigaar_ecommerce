@@ -1,9 +1,13 @@
 import Image from "next/image"
 
+import { getHoverImage } from "@lib/util/get-hover-image"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { STORE_NAME } from "@lib/util/site"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import HoverImage from "@modules/products/components/hover-image"
+
+const IMAGE_SIZES = "(max-width: 1024px) 50vw, 25vw"
 
 export default function BestOf({
   products,
@@ -38,6 +42,7 @@ export default function BestOf({
           {products.map((product) => {
             const { cheapestPrice } = getProductPrice({ product })
             const image = product.thumbnail || product.images?.[0]?.url
+            const hoverImage = getHoverImage(product)
             const category = product.categories?.[0]?.name
 
             return (
@@ -53,38 +58,39 @@ export default function BestOf({
                         src={image}
                         alt={product.title ?? ""}
                         fill
-                        sizes="(max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        sizes={IMAGE_SIZES}
+                        className="object-cover"
                       />
+                    )}
+                    {image && hoverImage && (
+                      <HoverImage src={hoverImage} sizes={IMAGE_SIZES} />
                     )}
                   </div>
                   <div className="mt-4 flex flex-col gap-y-1 text-nigaar-ink">
                     {category && (
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-nigaar-taupe">
+                      <span className="text-xs small:text-sm uppercase tracking-[0.14em] text-nigaar-taupe">
                         {category}
                       </span>
                     )}
-                    <div className="flex items-start justify-between gap-x-3">
+                    <span
+                      className="text-sm small:text-base uppercase tracking-[0.06em]"
+                      data-testid="product-title"
+                    >
+                      {product.title}
+                    </span>
+                    {cheapestPrice && (
                       <span
-                        className="text-[13px] uppercase tracking-[0.12em]"
-                        data-testid="product-title"
+                        className="text-sm small:text-base whitespace-nowrap"
+                        data-testid="price"
                       >
-                        {product.title}
+                        {cheapestPrice.price_type === "sale" && (
+                          <span className="mr-1.5 line-through text-nigaar-ink/40">
+                            {cheapestPrice.original_price}
+                          </span>
+                        )}
+                        {cheapestPrice.calculated_price}
                       </span>
-                      {cheapestPrice && (
-                        <span
-                          className="text-[13px] whitespace-nowrap"
-                          data-testid="price"
-                        >
-                          {cheapestPrice.price_type === "sale" && (
-                            <span className="mr-1.5 line-through text-nigaar-ink/40">
-                              {cheapestPrice.original_price}
-                            </span>
-                          )}
-                          {cheapestPrice.calculated_price}
-                        </span>
-                      )}
-                    </div>
+                    )}
                   </div>
                 </LocalizedClientLink>
               </li>

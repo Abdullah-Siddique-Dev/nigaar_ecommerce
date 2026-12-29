@@ -4,6 +4,7 @@ import type { Hit } from "instantsearch.js"
 import { useEffect, useRef } from "react"
 import { useHits, useInstantSearch } from "react-instantsearch"
 
+import useHoverImages from "@lib/hooks/use-hover-images"
 import useSearchSettled from "@lib/hooks/use-search-settled"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Text } from "@modules/common/components/ui"
@@ -27,6 +28,7 @@ type StoreHitsProps = {
 
 const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
   const { items } = useHits<ProductHit>()
+  const hoverImages = useHoverImages(items.map((hit) => hit.objectID))
   const { status, error, indexUiState } = useInstantSearch()
   const { isSearching, hasNoResultsYet } = useSearchSettled()
 
@@ -84,10 +86,14 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                   className="group"
                 >
                   <div data-testid="product-wrapper">
-                    <Thumbnail thumbnail={hit.thumbnail} size="full" />
-                    <div className="flex flex-col xsmall:flex-row mt-4 xsmall:justify-between gap-x-3 gap-y-1 text-[13px]">
+                    <Thumbnail
+                      thumbnail={hit.thumbnail}
+                      hoverImage={hoverImages[hit.objectID]}
+                      size="full"
+                    />
+                    <div className="flex flex-col mt-4 gap-y-1">
                       <Text
-                        className="text-[13px] uppercase tracking-[0.12em] text-nigaar-ink"
+                        className="text-sm small:text-base uppercase tracking-[0.06em] text-nigaar-ink"
                         data-testid="product-title"
                       >
                         {hit.title}

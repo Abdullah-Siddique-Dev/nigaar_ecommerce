@@ -1,4 +1,5 @@
 import { Text } from "@modules/common/components/ui"
+import { getHoverImage } from "@lib/util/get-hover-image"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -33,18 +34,19 @@ export default async function ProductPreview({
         <Thumbnail
           thumbnail={product.thumbnail}
           images={product.images}
+          hoverImage={getHoverImage(product)}
           alt={product.title}
           size="full"
           isFeatured={isFeatured}
         />
-        <div className="flex flex-col xsmall:flex-row mt-4 xsmall:justify-between gap-x-3 gap-y-1 text-[13px]">
+        <div className="flex flex-col mt-4 gap-y-1">
           <Text
-            className="text-[13px] uppercase tracking-[0.12em] text-nigaar-ink"
+            className="text-sm small:text-base uppercase tracking-[0.06em] text-nigaar-ink"
             data-testid="product-title"
           >
             {product.title}
           </Text>
-          <div className="flex flex-wrap items-center content-start gap-x-2 xsmall:justify-end">
+          <div className="flex flex-wrap items-center content-start gap-x-2">
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
           </div>
         </div>

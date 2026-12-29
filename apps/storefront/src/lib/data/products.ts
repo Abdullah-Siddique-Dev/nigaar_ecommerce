@@ -1,6 +1,7 @@
 "use server"
 
 import { sdk } from "@lib/config"
+import { getHoverImage } from "@lib/util/get-hover-image"
 import { OptionValueIds } from "@lib/util/product-option-filters"
 import { sortProducts } from "@lib/util/sort-products"
 import { HttpTypes } from "@medusajs/types"
@@ -91,6 +92,39 @@ export const listProducts = async ({
         queryParams,
       }
     })
+}
+
+/** The second photo of each product that has one, keyed by product id. */
+export const listHoverImages = async (
+  productIds: string[]
+): Promise<Record<string, string>> => {
+  if (!productIds.length) {
+    return {}
+  }
+
+  const { products } = await sdk.client.fetch<{
+    products: HttpTypes.StoreProduct[]
+  }>(`/store/products`, {
+    method: "GET",
+    query: {
+      id: productIds,
+      limit: productIds.length,
+      fields: "id,thumbnail,*images",
+    },
+    headers: { ...(await getAuthHeaders()) },
+    next: {
+      ...(await getCacheOptions("products")),
+      revalidate: CATALOG_REVALIDATE,
+    },
+    cache: "force-cache",
+  })
+
+  return Object.fromEntries(
+    products.flatMap((product) => {
+      const image = getHoverImage(product)
+      return image ? [[product.id, image]] : []
+    })
+  )
 }
 
 /**

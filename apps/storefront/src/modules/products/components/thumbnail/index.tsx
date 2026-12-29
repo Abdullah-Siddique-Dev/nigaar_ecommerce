@@ -3,10 +3,16 @@ import Image from "next/image"
 import React from "react"
 
 import PlaceholderImage from "@modules/common/icons/placeholder-image"
+import HoverImage from "@modules/products/components/hover-image"
+
+const SIZES =
+  "(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
 
 type ThumbnailProps = {
   thumbnail?: string | null
   images?: { url?: string }[] | null
+  /** Second photo of a product card, shown while the card is hovered. */
+  hoverImage?: string | null
   size?: "small" | "medium" | "large" | "full" | "square"
   isFeatured?: boolean
   className?: string
@@ -17,6 +23,7 @@ type ThumbnailProps = {
 const Thumbnail: React.FC<ThumbnailProps> = ({
   thumbnail,
   images,
+  hoverImage,
   size = "small",
   isFeatured,
   className,
@@ -43,6 +50,9 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
       data-testid={dataTestid}
     >
       <ImageOrPlaceholder image={initialImage} size={size} alt={alt} />
+      {initialImage && hoverImage && (
+        <HoverImage src={hoverImage} sizes={SIZES} />
+      )}
     </Container>
   )
 }
@@ -56,10 +66,10 @@ const ImageOrPlaceholder = ({
     <Image
       src={image}
       alt={alt ?? ""}
-      className="absolute inset-0 object-cover object-center transition-transform duration-700 group-hover:scale-105"
+      className="absolute inset-0 object-cover object-center"
       draggable={false}
       quality={50}
-      sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
+      sizes={SIZES}
       fill
     />
   ) : (
