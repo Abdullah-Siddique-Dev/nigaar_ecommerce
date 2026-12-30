@@ -22,8 +22,8 @@ export default function TermsPage() {
       <PolicySection title="Orders">
         <p>
           By placing an order with {STORE_NAME} you agree to these terms. An
-          order is confirmed when you receive our confirmation email. We may
-          cancel an order if an item is out of stock, a price was shown in
+          order is confirmed when the page with your order number appears. We
+          may cancel an order if an item is out of stock, a price was shown in
           error, or delivery details cannot be verified; any payment made is
           refunded in full.
         </p>

@@ -54,9 +54,10 @@ export default async function ShippingPage(props: {
       </PolicySection>
       <PolicySection title="Order tracking">
         <p>
-          Once your order is dispatched you will receive a confirmation by
-          email. Signed-in customers can see every order under Account &gt;
-          Orders.
+          Signed-in customers can see every order and its status under Account
+          &gt; Orders. The status changes to &quot;On its way&quot; once your
+          order is dispatched. If you order without an account, keep your order
+          number so we can find your order.
         </p>
       </PolicySection>
     </PolicyPage>
